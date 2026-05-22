@@ -1,86 +1,80 @@
 #!/bin/bash
-set -e
+# Generate all game assets using Ollama FLUX.2 Klein.
+# Ollama auto-saves images to CWD with descriptive filenames;
+# we cd to each target dir, generate, then rename.
 
-ASSETS_DIR="/Users/stg_macmini/Library/CloudStorage/OneDrive-Personal/Codes/bildung_game/assets"
+set -e
+cd "$(dirname "$0")/.."
+
+ASSETS_DIR="$(pwd)/assets"
 PORTRAITS="$ASSETS_DIR/portraits"
 SCENES="$ASSETS_DIR/scenes"
 DOCUMENTS="$ASSETS_DIR/documents"
 
 mkdir -p "$PORTRAITS" "$SCENES" "$DOCUMENTS"
 
-# === CHARACTER PORTRAITS (Z-Image Turbo) ===
+generate() {
+  local dir="$1" name="$2" shift 2
+  echo "  → $name"
+  cd "$dir"
+  rm -f ./*.png 2>/dev/null; true
+  ollama run x/flux2-klein "$*" > /dev/null 2>&1
+  mv ./*.png "$name" 2>/dev/null
+  cd "$OLDPWD"
+}
 
-echo "Generating character portraits..."
+echo "=== Character Portraits ==="
 
-ollama run x/z-image-turbo \
-  "Oil painting portrait of Frank Cowperwood, a 30-year-old American financier in 1860s Philadelphia. Striking gray eyes, light-brown mustache, well-dressed in a dark wool suit with vest and cravat. Calm, inscrutable expression. Medium build, erect posture. Standing in a richly appointed Victorian office with dark wood paneling and gaslight. Gilded Age portraiture style, John Singer Sargent influence." \
-  > "$PORTRAITS/frank_cowperwood.png"
+generate "$PORTRAITS" frank_cowperwood.png \
+  "Oil painting portrait of Frank Cowperwood, a 30-year-old American financier in 1860s Philadelphia. Striking gray eyes, light-brown mustache, well-dressed in a dark wool suit with vest and cravat. Calm, inscrutable expression. Medium build, erect posture. Standing in a richly appointed Victorian office with dark wood paneling and gaslight. Gilded Age portraiture style."
 
-ollama run x/z-image-turbo \
-  "Oil painting portrait of Aileen Butler, a beautiful 20-year-old Irish-American woman in 1860s Philadelphia. Golden-red hair worn up with loose curls, large sparkling eyes, exquisite fair complexion, full throat and neck. Wearing an elegant emerald green silk evening gown with lace trim. Vibrant, passionate expression. Gilded Age portraiture style, John Singer Sargent influence." \
-  > "$PORTRAITS/aileen_butler.png"
+generate "$PORTRAITS" aileen_butler.png \
+  "Oil painting portrait of Aileen Butler, a beautiful 20-year-old Irish-American woman in 1860s Philadelphia. Golden-red hair worn up with loose curls, large sparkling eyes, exquisite fair complexion. Wearing an elegant emerald green silk evening gown with lace trim. Vibrant, passionate expression. Gilded Age portraiture style."
 
-ollama run x/z-image-turbo \
-  "Oil painting portrait of Edward Butler, an elderly Irish-American political boss in 1860s Philadelphia. Large build, deep gray eyes under shaggy white brows, strong Irish features, large weathered hands resting on a desk. Wearing a dark broadcloth coat. Gruff, powerful, patriarchal presence. Gilded Age portraiture style." \
-  > "$PORTRAITS/edward_butler.png"
+generate "$PORTRAITS" edward_butler.png \
+  "Oil painting portrait of Edward Butler, an elderly Irish-American political boss in 1860s Philadelphia. Large build, deep gray eyes under shaggy white brows, strong Irish features. His hands are clasped together on a mahogany desk, five fingers visible and anatomically correct. Wearing a dark broadcloth coat. Gruff, powerful presence. Gilded Age portraiture style."
 
-ollama run x/z-image-turbo \
-  "Oil painting portrait of Lillian Cowperwood, a gentle woman in her late 30s in 1860s Philadelphia. Dark hair, soft features, wearing a modest cream-colored day dress with high collar. Tranquil, sweet expression tinged with melancholy. Gilded Age portraiture style." \
-  > "$PORTRAITS/lillian_cowperwood.png"
+generate "$PORTRAITS" lillian_cowperwood.png \
+  "Oil painting portrait of Lillian Cowperwood, a gentle woman in her late 30s in 1860s Philadelphia. Dark hair, soft features, wearing a modest cream-colored day dress with high collar. Tranquil, sweet expression tinged with melancholy. Gilded Age portraiture style."
 
-ollama run x/z-image-turbo \
-  "Oil painting portrait of George Stener, a middle-aged man in 1860s Philadelphia. Pale, flaccid features, weak eyes, nervous expression. Wearing a slightly ill-fitting suit. Soft, worried look. Gilded Age portraiture style." \
-  > "$PORTRAITS/george_stener.png"
+generate "$PORTRAITS" george_stener.png \
+  "Oil painting portrait of George Stener, a middle-aged man in 1860s Philadelphia. Pale, flaccid features, weak eyes, nervous expression. Wearing a slightly ill-fitting suit. Soft, worried look. Gilded Age portraiture style."
 
-ollama run x/z-image-turbo \
-  "Oil painting portrait of Henry Mollenhauer, an elderly German-American political boss in 1860s Philadelphia. Aristocratic bearing, cold intelligent eyes, immaculately dressed in dark suit with silk cravat. Detached, calculating expression. Gilded Age portraiture style." \
-  > "$PORTRAITS/henry_mollenhauer.png"
+generate "$PORTRAITS" henry_mollenhauer.png \
+  "Oil painting portrait of Henry Mollenhauer, an elderly German-American political boss in 1860s Philadelphia. Aristocratic bearing, cold intelligent eyes, immaculately dressed in dark suit with silk cravat. Detached, calculating expression. Gilded Age portraiture style."
 
-ollama run x/z-image-turbo \
-  "Oil painting portrait of Mark Simpson, a United States Senator in 1860s Philadelphia. Refined, cultured appearance, graying hair, wearing a fine dark suit. Art collector's discerning eye. Coldly courteous expression. Gilded Age portraiture style." \
-  > "$PORTRAITS/mark_simpson.png"
+generate "$PORTRAITS" mark_simpson.png \
+  "Oil painting portrait of Mark Simpson, a United States Senator in 1860s Philadelphia. Refined, cultured appearance, graying hair, wearing a fine dark suit. Coldly courteous expression. Gilded Age portraiture style."
 
-# === SCENE ILLUSTRATIONS (Z-Image Turbo) ===
+echo "=== Scene Illustrations ==="
 
-echo "Generating scene illustrations..."
+generate "$SCENES" exchange_floor.png \
+  "The Philadelphia Stock Exchange on Third Street, 1860s. Large chaotic trading floor filled with men in dark suits shouting and gesturing. High ceilings, gaslight fixtures, columns. Chalkboards with stock prices. Gilded Age financial district, dramatic lighting."
 
-ollama run x/z-image-turbo \
-  "The Philadelphia Stock Exchange on Third Street, 1860s. Large chaotic trading floor filled with men in dark suits shouting and gesturing. High ceilings, gaslight fixtures, columns. Piles of paper, chalkboards with stock prices. Gilded Age financial district, dramatic lighting." \
-  > "$SCENES/exchange_floor.png"
+generate "$SCENES" butler_study.png \
+  "Edward Butler's private study, 1860s Philadelphia. Dark wood paneling, leather chairs, heavy draperies, gaslight lamp on a massive desk. Shelves of leather-bound books. A powerful man's inner sanctum. Warm, ominous atmosphere."
 
-ollama run x/z-image-turbo \
-  "Edward Butler's private study, 1860s Philadelphia. Dark wood paneling, leather chairs, heavy draperies, gaslight lamp on a massive desk. Shelves of leather-bound books. A powerful man's inner sanctum. Warm, ominous atmosphere." \
-  > "$SCENES/butler_study.png"
+generate "$SCENES" cowperwood_mansion.png \
+  "The Cowperwood mansion at 1937 Girard Avenue, Philadelphia, 1860s. Three-story gray-green stone townhouse with ornate ironwork, tall windows, gas lamps flanking the front door. Wealthy residential street in winter. Gilded Age affluence."
 
-ollama run x/z-image-turbo \
-  "The Cowperwood mansion at 1937 Girard Avenue, Philadelphia, 1860s. Three-story gray-green stone townhouse with ornate ironwork, tall windows, gas lamps flanking the front door. Wealthy residential street in winter. Gilded Age affluence." \
-  > "$SCENES/cowperwood_mansion.png"
+generate "$SCENES" eastern_penitentiary.png \
+  "Eastern Penitentiary, Philadelphia, 1870s. Massive gray stone prison with 35-foot walls, radial wings extending like octopus tentacles. Guard towers, narrow slit windows. Stark, imposing, under gray winter sky."
 
-ollama run x/z-image-turbo \
-  "Eastern Penitentiary, Philadelphia, 1870s. Massive gray stone prison with 35-foot walls, radial wings extending like octopus tentacles. Guard towers, narrow slit windows. Stark, imposing, under gray winter sky." \
-  > "$SCENES/eastern_penitentiary.png"
+generate "$SCENES" tenth_street_house.png \
+  "A modest rented house on Tenth Street, Philadelphia, 1860s. Two-story brick row house with drawn curtains, gaslight glowing faintly inside. Anonymous, discreet. Evening atmosphere with wet cobblestone street."
 
-ollama run x/z-image-turbo \
-  "A modest rented house on Tenth Street, Philadelphia, 1860s. Two-story brick row house with drawn curtains, gaslight glowing faintly inside. Anonymous, discreet. Evening atmosphere with wet cobblestone street." \
-  > "$SCENES/tenth_street_house.png"
+echo "=== Document Props ==="
 
-# === DOCUMENT PROPS (FLUX.2 Klein) ===
+generate "$DOCUMENTS" stock_certificate.png \
+  "A vintage 1860s stock certificate for the Philadelphia and Reading Railroad Company. Ornate engraved border, formal typography, official seals, signatures in brown ink, parchment paper texture. Period-authentic financial document."
 
-echo "Generating document props..."
+generate "$DOCUMENTS" newspaper_chicago_fire.png \
+  "Front page of the Philadelphia Inquirer newspaper, dated October 9 1871. Headline about the Great Chicago Fire and financial panic. Dense columns of text, period typography, Victorian newspaper layout."
 
-ollama run x/flux2-klein \
-  "A vintage 1860s stock certificate for the Philadelphia & Reading Railroad Company. Ornate engraved border, formal typography, official seals, signatures in brown ink, parchment paper texture. Period-authentic financial document." \
-  > "$DOCUMENTS/stock_certificate.png"
+generate "$DOCUMENTS" letter_aileen.png \
+  "A handwritten letter on cream stationery, 1860s. Elegant cursive script in brown ink. The letter is from Aileen Butler to Frank Cowperwood, expressing devotion. Romantic, secret correspondence aesthetic."
 
-ollama run x/flux2-klein \
-  "Front page of the Philadelphia Inquirer newspaper, dated October 9, 1871. Headline about the Great Chicago Fire and financial panic. Dense columns of text, period typography, Victorian newspaper layout." \
-  > "$DOCUMENTS/newspaper_chicago_fire.png"
-
-ollama run x/flux2-klein \
-  "A handwritten letter on cream stationery, 1860s. Elegant cursive script in brown ink. The letter is from Aileen Butler to Frank Cowperwood, expressing devotion. Romantic, secret correspondence aesthetic." \
-  > "$DOCUMENTS/letter_aileen.png"
-
-echo "All assets generated. Copying to app assets directory..."
-cp -r "$ASSETS_DIR/"* "/Users/stg_macmini/Library/CloudStorage/OneDrive-Personal/Codes/bildung_game/app/assets/"
-
+echo "=== All assets generated ==="
+echo "Copying to app assets..."
+cp -r "$ASSETS_DIR/"* "$(pwd)/app/assets/"
 echo "Done."
