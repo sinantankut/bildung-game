@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+
+# Environment
+.env
+.env.local
+
+# Obsidian
+.obsidian/
+
+# Superpowers
+.superpowers/
+
+# Large source files
+*.rtf
+*.txt
+
+# Assets (too large for git — regenerate with scripts/generate_assets.sh)
+assets/
+
+# OS
+.DS_Store
+Thumbs.db
