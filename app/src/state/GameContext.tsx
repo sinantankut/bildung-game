@@ -19,7 +19,7 @@ const initialState: GameState = {
 
 type GameAction =
   | { type: 'SET_STATE'; state: GameState }
-  | { type: 'SET_NARRATIVE'; narrative: string; choices: TurnResponse['choices'] }
+  | { type: 'SET_NARRATIVE'; narrative: string; choices: TurnResponse['choices']; sceneIllustration?: string; characterPortrait?: string }
   | { type: 'SET_LOADING'; loading: boolean }
   | { type: 'SET_ERROR'; error: string };
 
@@ -27,6 +27,8 @@ interface GameUIState {
   state: GameState;
   narrative: string;
   choices: TurnResponse['choices'];
+  sceneIllustration: string | null;
+  characterPortrait: string | null;
   loading: boolean;
   error: string | null;
 }
@@ -35,6 +37,8 @@ const initialUIState: GameUIState = {
   state: initialState,
   narrative: '',
   choices: [],
+  sceneIllustration: null,
+  characterPortrait: null,
   loading: false,
   error: null,
 };
@@ -44,7 +48,14 @@ function reducer(uiState: GameUIState, action: GameAction): GameUIState {
     case 'SET_STATE':
       return { ...uiState, state: action.state };
     case 'SET_NARRATIVE':
-      return { ...uiState, narrative: action.narrative, choices: action.choices, loading: false };
+      return {
+        ...uiState,
+        narrative: action.narrative,
+        choices: action.choices,
+        sceneIllustration: action.sceneIllustration ?? null,
+        characterPortrait: action.characterPortrait ?? null,
+        loading: false,
+      };
     case 'SET_LOADING':
       return { ...uiState, loading: action.loading, error: null };
     case 'SET_ERROR':
@@ -75,7 +86,13 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       };
       const response = await sendTurn(request);
       dispatch({ type: 'SET_STATE', state: response.state });
-      dispatch({ type: 'SET_NARRATIVE', narrative: response.narrative, choices: response.choices });
+      dispatch({
+        type: 'SET_NARRATIVE',
+        narrative: response.narrative,
+        choices: response.choices,
+        sceneIllustration: response.scene_illustration,
+        characterPortrait: response.character_portrait,
+      });
     } catch (err: any) {
       dispatch({ type: 'SET_ERROR', error: err.message || 'Failed to start game' });
     }
@@ -91,7 +108,13 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       };
       const response = await sendTurn(request);
       dispatch({ type: 'SET_STATE', state: response.state });
-      dispatch({ type: 'SET_NARRATIVE', narrative: response.narrative, choices: response.choices });
+      dispatch({
+        type: 'SET_NARRATIVE',
+        narrative: response.narrative,
+        choices: response.choices,
+        sceneIllustration: response.scene_illustration,
+        characterPortrait: response.character_portrait,
+      });
     } catch (err: any) {
       dispatch({ type: 'SET_ERROR', error: err.message || 'Failed to process turn' });
     }

@@ -10,11 +10,14 @@ interface Props {
 export default function TitleScreen({ onStart, loading }: Props) {
   return (
     <View style={styles.container}>
+      <View style={styles.ornamentTop} />
       <Text style={styles.title}>THE FINANCIER</Text>
       <View style={styles.ornament} />
       <Text style={styles.subtitle}>A Novel of Gilded Age Philadelphia</Text>
       <Text style={styles.author}>Based on the novel by Theodore Dreiser</Text>
+
       <View style={styles.spacer} />
+
       <TouchableOpacity
         style={[styles.button, loading && styles.buttonDisabled]}
         onPress={onStart}
@@ -24,8 +27,9 @@ export default function TitleScreen({ onStart, loading }: Props) {
           {loading ? 'Loading...' : 'BEGIN'}
         </Text>
       </TouchableOpacity>
+
       <Text style={styles.footer}>You are Frank Algernon Cowperwood.</Text>
-      <Text style={styles.footerSub}>Your choices shape the story.</Text>
+      <Text style={styles.footerSub}>Age 13. Philadelphia, 1850. Your choices shape the man. Your trades shape a fortune.</Text>
     </View>
   );
 }
@@ -38,11 +42,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: spacing.xl,
   },
+  ornamentTop: {
+    width: 120,
+    height: 1,
+    backgroundColor: colors.gold,
+    marginBottom: spacing.lg,
+  },
   title: {
     ...typography.heading,
     fontSize: 36,
     color: colors.gold,
-    letterSpacing: 6,
+    letterSpacing: 8,
   },
   ornament: {
     width: 60,
@@ -59,16 +69,17 @@ const styles = StyleSheet.create({
   author: {
     ...typography.label,
     marginTop: spacing.xs,
+    fontSize: 10,
   },
   spacer: {
-    height: 60,
+    height: 80,
   },
   button: {
     borderWidth: borderWidths.thick,
     borderColor: colors.gold,
     borderRadius: borderRadius.md,
     paddingVertical: spacing.md,
-    paddingHorizontal: spacing.xl * 2,
+    paddingHorizontal: spacing.xl * 3,
     backgroundColor: colors.surface,
   },
   buttonDisabled: {
@@ -76,8 +87,8 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     ...typography.heading,
-    fontSize: 16,
-    letterSpacing: 4,
+    fontSize: 18,
+    letterSpacing: 6,
   },
   footer: {
     ...typography.body,
@@ -87,9 +98,12 @@ const styles = StyleSheet.create({
   },
   footerSub: {
     ...typography.body,
-    fontSize: 12,
+    fontSize: 11,
     color: colors.textMuted,
     marginTop: spacing.xs,
     fontStyle: 'italic',
+    textAlign: 'center',
+    maxWidth: 300,
+    lineHeight: 18,
   },
 });

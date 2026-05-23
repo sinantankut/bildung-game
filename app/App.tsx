@@ -1,37 +1,37 @@
 import React, { useState } from 'react';
 import { SafeAreaView, StatusBar, StyleSheet } from 'react-native';
-import { GameProvider, useGame } from './src/state/GameContext';
+import { SimProvider, useSim } from './src/state/SimContext';
 import TitleScreen from './src/screens/TitleScreen';
-import GameScreen from './src/screens/GameScreen';
+import SimulationScreen from './src/screens/SimulationScreen';
 import { colors } from './src/theme/gildedAge';
 
-function AppContent() {
-  const { uiState, startGame } = useGame();
-  const [gameStarted, setGameStarted] = useState(false);
+function AppInner() {
+  const { simState, startSim } = useSim();
+  const [started, setStarted] = useState(false);
 
-  if (!gameStarted) {
+  if (!started) {
     return (
       <TitleScreen
         onStart={() => {
-          setGameStarted(true);
-          startGame();
+          setStarted(true);
+          startSim('default');
         }}
-        loading={uiState.loading}
+        loading={simState.loading}
       />
     );
   }
 
-  return <GameScreen />;
+  return <SimulationScreen />;
 }
 
 export default function App() {
   return (
-    <GameProvider>
+    <SimProvider>
       <SafeAreaView style={styles.root}>
         <StatusBar barStyle="light-content" backgroundColor={colors.background} />
-        <AppContent />
+        <AppInner />
       </SafeAreaView>
-    </GameProvider>
+    </SimProvider>
   );
 }
 

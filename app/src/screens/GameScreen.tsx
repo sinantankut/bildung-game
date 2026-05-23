@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, StyleSheet, ActivityIndicator, Text, Modal } from 'react-native';
 import { useGame } from '../state/GameContext';
 import NarrativePane from '../components/NarrativePane';
+import SceneIllustration from '../components/SceneIllustration';
 import ChoiceList from '../components/ChoiceList';
 import Ledger from '../components/Ledger';
 import EndScreen from '../components/EndScreen';
@@ -31,9 +32,12 @@ export default function GameScreen() {
 
   return (
     <View style={styles.container}>
+      <SceneIllustration illustrationFile={uiState.sceneIllustration} />
+
       <NarrativePane
         narrative={uiState.narrative}
         scene={uiState.state.scene}
+        characterPortrait={uiState.characterPortrait}
       />
 
       {uiState.loading && (

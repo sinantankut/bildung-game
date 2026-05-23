@@ -1,8 +1,11 @@
 """DeepSeek API client wrapper. Uses OpenAI-compatible interface."""
 import json
 import os
+from dotenv import load_dotenv
 from openai import OpenAI
 from models import TurnResponse
+
+load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 
 def get_client() -> OpenAI:

@@ -26,15 +26,15 @@ You must respond with a JSON object containing the updated game state and narrat
 
 3. **State update**: Return the FULL updated game state as JSON. Mutate the state to reflect the narrative outcome:
    - Update wealth, cash, reputation, legal_exposure based on consequences
-   - Update relationship values (affection, trust, status, current_goal) for affected characters
+   - Update relationship values (affection, trust, status, current_goal) for affected characters. Affection and trust range from -100 (hostile) to 100 (devoted).
    - Add or remove active_threads and pending_events as the story evolves
    - Update holdings (add new, remove sold, adjust change_pct based on market conditions)
    - Increment scene_count
    - Update scene description and date
 
-4. **Scene illustration**: If the scene takes place in a key location, include the filename of the appropriate illustration (e.g., "exchange_floor.png", "butler_study.png").
+4. **Scene illustration**: If the scene takes place in a key location, include the filename of the appropriate illustration. You MUST choose from: "bank_interior.png", "exchange_floor.png", "butler_study.png", "cowperwood_mansion.png", "eastern_penitentiary.png", "tenth_street_house.png".
 
-5. **Character portrait**: If a character makes their first appearance in this scene, include the filename of their portrait (e.g., "frank_cowperwood.png", "aileen_butler.png").
+5. **Character portrait**: If a character makes their first appearance in this scene, include the filename of their portrait. You MUST choose from: "frank_cowperwood.png", "aileen_butler.png", "edward_butler.png", "lillian_cowperwood.png", "george_stener.png", "henry_mollenhauer.png", "mark_simpson.png".
 
 6. **Game over check**: Set is_game_over to true if:
    - wealth drops below -100000 (permanent ruin)

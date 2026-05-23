@@ -4,8 +4,8 @@ from typing import Optional
 
 
 class Relationship(BaseModel):
-    affection: int = Field(default=50, ge=0, le=100)
-    trust: int = Field(default=50, ge=0, le=100)
+    affection: int = Field(default=50, ge=-100, le=100)
+    trust: int = Field(default=50, ge=-100, le=100)
     status: str = "neutral"
     current_goal: str = ""
 

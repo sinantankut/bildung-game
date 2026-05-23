@@ -51,6 +51,9 @@ echo "=== Scene Illustrations ==="
 generate "$SCENES" exchange_floor.png \
   "The Philadelphia Stock Exchange on Third Street, 1860s. Large chaotic trading floor filled with men in dark suits shouting and gesturing. High ceilings, gaslight fixtures, columns. Chalkboards with stock prices. Gilded Age financial district, dramatic lighting."
 
+generate "$SCENES" bank_interior.png \
+  "Interior of a Philadelphia bank in 1853, Third National Bank. Young 13-year-old boy with gray eyes and light-brown hair, small for his age, dressed in period-appropriate 1850s clothing, standing at a tall mahogany counter. Mahogany paneling, brass fixtures, teller cages, a massive iron vault door in background. Gaslight chandeliers, clerks in frock coats at high desks. Gilded Age banking interior. Oil painting style."
+
 generate "$SCENES" butler_study.png \
   "Edward Butler's private study, 1860s Philadelphia. Dark wood paneling, leather chairs, heavy draperies, gaslight lamp on a massive desk. Shelves of leather-bound books. A powerful man's inner sanctum. Warm, ominous atmosphere."
 
@@ -58,7 +61,7 @@ generate "$SCENES" cowperwood_mansion.png \
   "The Cowperwood mansion at 1937 Girard Avenue, Philadelphia, 1860s. Three-story gray-green stone townhouse with ornate ironwork, tall windows, gas lamps flanking the front door. Wealthy residential street in winter. Gilded Age affluence."
 
 generate "$SCENES" eastern_penitentiary.png \
-  "Eastern Penitentiary, Philadelphia, 1870s. Massive gray stone prison with 35-foot walls, radial wings extending like octopus tentacles. Guard towers, narrow slit windows. Stark, imposing, under gray winter sky."
+  "A large stone sign mounted on the main gate reading 'EASTERN STATE PENITENTIARY' in carved letters, Philadelphia 1870s. Massive gray stone prison with high walls in a radial spoke-and-hub layout. Guard towers, narrow slit windows. Stark, imposing, under gray winter sky. Oil painting style, dramatic lighting."
 
 generate "$SCENES" tenth_street_house.png \
   "A modest rented house on Tenth Street, Philadelphia, 1860s. Two-story brick row house with drawn curtains, gaslight glowing faintly inside. Anonymous, discreet. Evening atmosphere with wet cobblestone street."
@@ -66,13 +69,13 @@ generate "$SCENES" tenth_street_house.png \
 echo "=== Document Props ==="
 
 generate "$DOCUMENTS" stock_certificate.png \
-  "A vintage 1860s stock certificate for the Philadelphia and Reading Railroad Company. Ornate engraved border, formal typography, official seals, signatures in brown ink, parchment paper texture. Period-authentic financial document."
+  "A framed stock certificate mounted on a dark wood-paneled office wall, 1860s Philadelphia. The certificate reads 'Philadelphia and Reading Railroad Company' in bold ornate lettering clearly visible through the glass frame, with decorative engraved borders. Gaslight reflecting off the glass. Gilded Age financial office atmosphere. Oil painting style."
 
 generate "$DOCUMENTS" newspaper_chicago_fire.png \
-  "Front page of the Philadelphia Inquirer newspaper, dated October 9 1871. Headline about the Great Chicago Fire and financial panic. Dense columns of text, period typography, Victorian newspaper layout."
+  "A newspaper pinned to a public notice board on a busy Philadelphia street corner, 1871. The newspaper headline reads 'CHICAGO IN FLAMES' in large bold letters clearly visible, with subheading 'Financial Markets Reeling.' Dense columns of Victorian-era newsprint text. People gathered reading with concerned expressions. Wet cobblestone street, gaslight lamps. Gilded Age urban atmosphere. Oil painting style."
 
 generate "$DOCUMENTS" letter_aileen.png \
-  "A handwritten letter on cream stationery, 1860s. Elegant cursive script in brown ink. The letter is from Aileen Butler to Frank Cowperwood, expressing devotion. Romantic, secret correspondence aesthetic."
+  "A cream-colored love letter pinned to a mahogany desk by candlelight, 1860s. The letter reads 'My Dearest Frank' in flowing script clearly visible on the page, with the rest of the text elegantly written in brown ink. Rose petals scattered nearby, a woman's lace handkerchief beside it. Warm gaslight reflections on the polished wood surface. Gilded Age romantic atmosphere. Oil painting style."
 
 echo "=== All assets generated ==="
 echo "Copying to app assets..."
