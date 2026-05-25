@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Image, Modal, StyleSheet, Dimensions } from 'react-native';
-import { colors, typography, spacing, borderRadius } from '../theme/gildedAge';
+import { colors, spacing, borderRadius, fontFamilies } from '../theme/gildedAge';
 import { getPortrait, getScene } from '../state/assetRegistry';
 import type { NarrativePayload, NarrativeEventPayload } from '../types/simulation';
 
@@ -42,12 +42,10 @@ export default function NarrativeModal({ visible, narrative, onDismiss, onChoose
             )}
           </View>
 
-          {/* Scene image — small, atmospheric */}
           {sceneSource && (
             <Image source={sceneSource} style={styles.sceneImg} resizeMode="cover" />
           )}
 
-          {/* Narrative body */}
           <ScrollView style={styles.bodyScroll} contentContainerStyle={styles.bodyContent}>
             {portraitSource && (
               <Image source={portraitSource} style={styles.portraitImg} resizeMode="cover" />
@@ -55,7 +53,6 @@ export default function NarrativeModal({ visible, narrative, onDismiss, onChoose
             <Text style={styles.narrativeText}>{narrative.narrative}</Text>
           </ScrollView>
 
-          {/* Choices */}
           {isEvent ? (
             <View style={styles.choicesContainer}>
               {choices.map((c) => (
@@ -89,20 +86,18 @@ export default function NarrativeModal({ visible, narrative, onDismiss, onChoose
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.92)',
+    backgroundColor: colors.glassBackdrop,
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: colors.surface,
-    borderTopLeftRadius: 6,
-    borderTopRightRadius: 6,
+    backgroundColor: colors.cardBg,
+    borderTopLeftRadius: borderRadius.lg,
+    borderTopRightRadius: borderRadius.lg,
     borderTopWidth: 2,
-    borderColor: colors.goldDark,
+    borderColor: colors.brass,
     maxHeight: SCREEN_HEIGHT * 0.88,
     minHeight: SCREEN_HEIGHT * 0.5,
   },
-
-  /* Header */
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -115,36 +110,32 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.display,
+    fontWeight: '600',
     fontSize: 20,
-    fontWeight: '700',
-    color: colors.gold,
+    color: colors.brass,
     letterSpacing: 1,
     marginBottom: 2,
   },
   location: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 13,
-    color: colors.textMuted,
+    fontFamily: fontFamilies.body,
     fontStyle: 'italic',
+    fontSize: 13,
+    color: colors.newsprint,
   },
   closeBtn: {
     padding: spacing.sm,
     marginLeft: spacing.sm,
   },
   closeText: {
-    color: colors.textMuted,
+    color: colors.sepia,
     fontSize: 20,
   },
-
-  /* Scene image */
   sceneImg: {
     width: '100%',
     height: 80,
     opacity: 0.7,
   },
-
-  /* Narrative body */
   bodyScroll: {
     flex: 1,
   },
@@ -157,21 +148,19 @@ const styles = StyleSheet.create({
     height: 74,
     borderRadius: borderRadius.sm,
     borderWidth: 1,
-    borderColor: colors.goldDark,
+    borderColor: colors.brassEngraved,
     marginBottom: spacing.md,
     alignSelf: 'center',
   },
   narrativeText: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.body,
     fontSize: 17,
     lineHeight: 28,
-    color: colors.text,
+    color: colors.cream,
   },
-
-  /* Choices */
   choicesContainer: {
     borderTopWidth: 1,
-    borderTopColor: colors.border,
+    borderTopColor: colors.brassEngraved,
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.sm,
   },
@@ -187,50 +176,48 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: colors.surfaceLight,
-    borderWidth: 1,
-    borderColor: colors.goldDark,
+    backgroundColor: colors.darkerBar,
+    borderWidth: 1.5,
+    borderColor: colors.brass,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: spacing.md,
     marginTop: 2,
   },
   choiceLetter: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 16,
+    fontFamily: fontFamilies.display,
     fontWeight: '700',
-    color: colors.gold,
+    fontSize: 16,
+    color: colors.brass,
   },
   choiceTextCol: {
     flex: 1,
   },
   choiceText: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.body,
     fontSize: 15,
-    color: colors.text,
+    color: colors.cream,
     lineHeight: 22,
   },
   choiceHint: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 11,
-    color: colors.textMuted,
+    fontFamily: fontFamilies.body,
     fontStyle: 'italic',
+    fontSize: 11,
+    color: colors.sepia,
     marginTop: 4,
     lineHeight: 16,
   },
-
-  /* Dismiss */
   dismissBtn: {
     borderTopWidth: 1,
-    borderTopColor: colors.border,
+    borderTopColor: colors.brassEngraved,
     paddingVertical: 16,
     alignItems: 'center',
   },
   dismissText: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.body,
+    fontWeight: '500',
     fontSize: 14,
-    color: colors.gold,
+    color: colors.brass,
     letterSpacing: 4,
-    fontWeight: '700',
   },
 });

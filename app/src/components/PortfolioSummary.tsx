@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { colors, typography, spacing } from '../theme/gildedAge';
+import { colors, typography, spacing, fontFamilies } from '../theme/gildedAge';
 import type { Position } from '../types/simulation';
 
 interface Props {
@@ -13,87 +13,120 @@ interface Props {
   marketInsight?: string;
 }
 
-export default function PortfolioSummary({ netWorth, cash, loanBalance, positions, effectiveCredit, steelProtection, marketInsight }: Props) {
+function fmt(n: number): string {
+  return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+}
+
+export default function PortfolioSummary({
+  netWorth, cash, loanBalance, positions,
+  effectiveCredit, steelProtection, marketInsight,
+}: Props) {
   const totalPnl = positions.reduce((sum, p) => sum + p.unrealized_pnl, 0);
-  const pnlColor = totalPnl >= 0 ? colors.positive : colors.negative;
+  const pnlColor = totalPnl >= 0 ? colors.positive : colors.copper;
 
   return (
     <View style={styles.container}>
-      <View style={styles.row}>
-        <Text style={styles.label}>NET WORTH</Text>
-        <Text style={styles.value}>${netWorth.toLocaleString('en-US', { maximumFractionDigits: 0 })}</Text>
-      </View>
-      <View style={styles.row}>
-        <Text style={styles.label}>CASH</Text>
-        <Text style={styles.value}>${cash.toLocaleString('en-US', { maximumFractionDigits: 0 })}</Text>
-      </View>
-      {loanBalance > 0 && (
-        <View style={styles.row}>
-          <Text style={styles.label}>LOANS</Text>
-          <Text style={[styles.value, { color: colors.negative }]}>
-            -${loanBalance.toLocaleString('en-US', { maximumFractionDigits: 0 })}
+      {/* Compact row: NW | CASH | P&L | CREDIT */}
+      <View style={styles.chipRow}>
+        <View style={styles.item}>
+          <Text style={styles.label}>NET WORTH</Text>
+          <Text style={styles.value}>{fmt(netWorth)}</Text>
+        </View>
+        <View style={styles.divider} />
+        <View style={styles.item}>
+          <Text style={styles.label}>CASH</Text>
+          <Text style={styles.value}>{fmt(cash)}</Text>
+        </View>
+        <View style={styles.divider} />
+        <View style={styles.item}>
+          <Text style={styles.label}>P&amp;L</Text>
+          <Text style={[styles.value, { color: pnlColor }]}>
+            {totalPnl >= 0 ? '+' : '-'}{fmt(Math.abs(totalPnl))}
           </Text>
         </View>
-      )}
-      <View style={styles.row}>
-        <Text style={styles.label}>UNREALIZED P&L</Text>
-        <Text style={[styles.value, { color: pnlColor }]}>
-          {totalPnl >= 0 ? '+' : '-'}${Math.abs(totalPnl).toLocaleString('en-US', { maximumFractionDigits: 0 })}
-        </Text>
+        {effectiveCredit !== undefined && (
+          <>
+            <View style={styles.divider} />
+            <View style={styles.item}>
+              <Text style={styles.label}>CREDIT</Text>
+              <Text style={styles.value}>{fmt(effectiveCredit)}</Text>
+            </View>
+          </>
+        )}
       </View>
-      {effectiveCredit !== undefined && (
-        <View style={styles.row}>
-          <Text style={styles.label}>CREDIT LINE</Text>
-          <Text style={styles.value}>${effectiveCredit.toLocaleString('en-US', { maximumFractionDigits: 0 })}</Text>
+
+      {/* Bonus tags */}
+      {(steelProtection || marketInsight) && (
+        <View style={styles.tagRow}>
+          {steelProtection && <Text style={styles.steelTag}>STEEL</Text>}
+          {marketInsight ? (
+            <Text style={styles.insight} numberOfLines={1}>"{marketInsight}"</Text>
+          ) : null}
         </View>
       )}
-      {steelProtection && (
-        <Text style={styles.bonus}>STEEL — Protected from forced liquidation</Text>
-      )}
-      {marketInsight ? (
-        <Text style={styles.insight}>"{marketInsight}"</Text>
-      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.darkerBar,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
-    borderBottomWidth: 0.5,
-    borderBottomColor: colors.border,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.brassEngraved,
   },
-  row: {
+  chipRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: 1,
+    alignItems: 'center',
+  },
+  item: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 4,
   },
   label: {
-    ...typography.label,
+    fontFamily: fontFamilies.label,
+    fontWeight: '500',
     fontSize: 9,
-    color: colors.textMuted,
+    color: colors.brassEngraved,
+    letterSpacing: 1,
   },
   value: {
-    ...typography.figure,
+    fontFamily: fontFamilies.mono,
+    fontWeight: '400',
     fontSize: 12,
+    color: colors.cream,
   },
-  bonus: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 8,
+  divider: {
+    width: 1,
+    height: 14,
+    backgroundColor: colors.brass,
+    marginHorizontal: spacing.sm,
+  },
+  tagRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: spacing.xs,
+    gap: spacing.sm,
+  },
+  steelTag: {
+    fontFamily: fontFamilies.label,
+    fontWeight: '600',
+    fontSize: 9,
     color: colors.positive,
-    fontStyle: 'italic',
-    marginTop: 2,
+    letterSpacing: 1,
+    borderWidth: 1,
+    borderColor: colors.positive,
+    borderRadius: 2,
+    paddingHorizontal: 4,
+    paddingVertical: 1,
   },
   insight: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 9,
-    color: colors.gold,
+    fontFamily: fontFamilies.body,
     fontStyle: 'italic',
-    marginTop: 3,
-    paddingTop: 3,
-    borderTopWidth: 0.5,
-    borderTopColor: colors.border,
+    fontSize: 10,
+    color: colors.brass,
+    flex: 1,
   },
 });

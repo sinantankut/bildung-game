@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
-import { colors, typography, spacing } from '../theme/gildedAge';
+import { colors, typography, spacing, fontFamilies } from '../theme/gildedAge';
 import type { StockSnapshot, BondSnapshot } from '../types/simulation';
 
 interface Props {
@@ -10,71 +10,90 @@ interface Props {
   onSelectTicker: (ticker: string) => void;
 }
 
-export default function MarketOverview({ stocks, bonds, selectedTicker, onSelectTicker }: Props) {
-  const renderStockItem = ({ item }: { item: StockSnapshot }) => {
-    const isSelected = selectedTicker === item.ticker;
-    const isUp = item.change_pct >= 0;
-    return (
-      <TouchableOpacity
-        style={[styles.row, isSelected && styles.rowSelected]}
-        onPress={() => onSelectTicker(item.ticker)}
-        activeOpacity={0.5}
-      >
-        <View style={styles.tickerCol}>
-          <Text style={styles.ticker}>{item.ticker}</Text>
-          <Text style={styles.name}>{item.name}</Text>
-        </View>
-        <View style={styles.priceCol}>
-          <Text style={styles.price}>${item.price.toFixed(2)}</Text>
-          <Text style={[styles.change, { color: isUp ? colors.positive : colors.negative }]}>
-            {isUp ? '+' : ''}{item.change_pct.toFixed(1)}%
-          </Text>
-        </View>
-      </TouchableOpacity>
-    );
-  };
-
-  const renderBondItem = ({ item }: { item: BondSnapshot }) => {
-    const isSelected = selectedTicker === item.bond_id;
-    const isUp = item.change_pct >= 0;
-    return (
-      <TouchableOpacity
-        style={[styles.row, isSelected && styles.rowSelected]}
-        onPress={() => onSelectTicker(item.bond_id)}
-        activeOpacity={0.5}
-      >
-        <View style={styles.tickerCol}>
-          <Text style={styles.ticker}>{item.bond_id}</Text>
-          <Text style={styles.name}>{item.name}</Text>
-        </View>
-        <View style={styles.priceCol}>
-          <Text style={styles.price}>${item.price.toFixed(2)}</Text>
-          <Text style={styles.yield}>Y: {(item.yield * 100).toFixed(1)}%</Text>
-          <Text style={[styles.change, { color: isUp ? colors.positive : colors.negative }]}>
-            {isUp ? '+' : ''}{item.change_pct.toFixed(1)}%
-          </Text>
-        </View>
-      </TouchableOpacity>
-    );
-  };
+function StockRow({ item, isSelected, onPress }: { item: StockSnapshot; isSelected: boolean; onPress: () => void }) {
+  const isUp = item.change_pct >= 0;
+  const arrow = isUp ? '▲' : '▼';
+  const sign = isUp ? '+' : '';
 
   return (
+    <TouchableOpacity
+      style={[styles.row, isSelected && styles.rowSelected]}
+      onPress={onPress}
+      activeOpacity={0.5}
+    >
+      <View style={styles.tickerCol}>
+        <Text style={styles.ticker}>{item.ticker}</Text>
+        <Text style={styles.name}>{item.name}</Text>
+      </View>
+      <View style={styles.priceCol}>
+        <Text style={styles.price}>${item.price.toFixed(2)}</Text>
+        <Text style={[styles.change, { color: isUp ? colors.positive : colors.copper }]}>
+          {arrow} {sign}{item.change_pct.toFixed(1)}%
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
+}
+
+function BondRow({ item, isSelected, onPress }: { item: BondSnapshot; isSelected: boolean; onPress: () => void }) {
+  const isUp = item.change_pct >= 0;
+  const arrow = isUp ? '▲' : '▼';
+  const sign = isUp ? '+' : '';
+
+  return (
+    <TouchableOpacity
+      style={[styles.row, isSelected && styles.rowSelected]}
+      onPress={onPress}
+      activeOpacity={0.5}
+    >
+      <View style={styles.tickerCol}>
+        <Text style={styles.ticker}>{item.bond_id}</Text>
+        <Text style={styles.name}>{item.name}</Text>
+      </View>
+      <View style={styles.priceCol}>
+        <Text style={styles.price}>${item.price.toFixed(2)}</Text>
+        <Text style={styles.yieldLabel}>Y: {(item.yield * 100).toFixed(1)}%</Text>
+        <Text style={[styles.change, { color: isUp ? colors.positive : colors.copper }]}>
+          {arrow} {sign}{item.change_pct.toFixed(1)}%
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
+}
+
+export default function MarketOverview({ stocks, bonds, selectedTicker, onSelectTicker }: Props) {
+  return (
     <View style={styles.container}>
+      {/* STOCKS */}
       <View style={styles.section}>
         <Text style={styles.sectionHeader}>STOCKS</Text>
         <FlatList
           data={stocks}
           keyExtractor={(item) => item.ticker}
-          renderItem={renderStockItem}
+          renderItem={({ item }) => (
+            <StockRow
+              item={item}
+              isSelected={selectedTicker === item.ticker}
+              onPress={() => onSelectTicker(item.ticker)}
+            />
+          )}
           style={styles.list}
         />
       </View>
+
+      {/* BONDS */}
       <View style={styles.section}>
         <Text style={styles.sectionHeader}>BONDS</Text>
         <FlatList
           data={bonds}
           keyExtractor={(item) => item.bond_id}
-          renderItem={renderBondItem}
+          renderItem={({ item }) => (
+            <BondRow
+              item={item}
+              isSelected={selectedTicker === item.bond_id}
+              onPress={() => onSelectTicker(item.bond_id)}
+            />
+          )}
           style={styles.list}
         />
       </View>
@@ -85,20 +104,22 @@ export default function MarketOverview({ stocks, bonds, selectedTicker, onSelect
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.screenBg,
   },
   section: {
     marginBottom: 0,
   },
   sectionHeader: {
-    ...typography.label,
+    fontFamily: fontFamilies.label,
+    fontWeight: '600',
     fontSize: 10,
-    color: colors.goldDark,
+    color: colors.brassEngraved,
     paddingHorizontal: spacing.sm,
-    paddingVertical: 4,
-    backgroundColor: colors.surface,
-    borderBottomWidth: 0.5,
-    borderBottomColor: colors.border,
+    paddingVertical: 6,
+    backgroundColor: colors.cardBg,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.brassEngraved,
+    letterSpacing: 2,
   },
   list: {
     maxHeight: 320,
@@ -110,46 +131,49 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 8,
     borderBottomWidth: 0.5,
-    borderBottomColor: colors.border,
+    borderBottomColor: colors.brassEngraved,
+    backgroundColor: colors.screenBg,
   },
   rowSelected: {
-    backgroundColor: colors.surfaceLight,
+    backgroundColor: colors.glassFrosted,
     borderLeftWidth: 3,
-    borderLeftColor: colors.gold,
+    borderLeftColor: colors.copper,
   },
   tickerCol: {
     flex: 1,
   },
   ticker: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 14,
+    fontFamily: fontFamilies.display,
     fontWeight: '700',
-    color: colors.gold,
+    fontSize: 14,
+    color: colors.brass,
   },
   name: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.body,
+    fontWeight: '400',
     fontSize: 11,
-    color: colors.textMuted,
+    color: colors.sepia,
     marginTop: 1,
   },
   priceCol: {
     alignItems: 'flex-end',
   },
   price: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.mono,
+    fontWeight: '400',
     fontSize: 14,
-    fontWeight: '700',
-    color: colors.text,
+    color: colors.cream,
   },
-  yield: {
-    fontFamily: 'Georgia, serif',
+  yieldLabel: {
+    fontFamily: fontFamilies.mono,
     fontSize: 10,
-    color: colors.textMuted,
+    color: colors.sepia,
     marginTop: 1,
   },
   change: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.mono,
+    fontWeight: '400',
     fontSize: 12,
-    marginTop: 1,
+    marginTop: 2,
   },
 });

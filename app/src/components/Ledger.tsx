@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { GameState } from '../types/game';
-import { colors, typography, spacing, borderWidths } from '../theme/gildedAge';
+import { colors, spacing, borderRadius, fontFamilies } from '../theme/gildedAge';
 
 interface Props {
   state: GameState;
@@ -37,7 +37,7 @@ export default function Ledger({ state }: Props) {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.label}>HOLDINGS</Text>
+        <Text style={styles.sectionLabel}>HOLDINGS</Text>
         {state.holdings.length === 0 && (
           <Text style={styles.emptyText}>No active holdings</Text>
         )}
@@ -55,7 +55,7 @@ export default function Ledger({ state }: Props) {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.label}>PENDING OPPORTUNITIES</Text>
+        <Text style={styles.sectionLabel}>PENDING OPPORTUNITIES</Text>
         {state.pending_events.length === 0 && (
           <Text style={styles.emptyText}>No pending opportunities</Text>
         )}
@@ -65,14 +65,14 @@ export default function Ledger({ state }: Props) {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.label}>STATUS</Text>
+        <Text style={styles.sectionLabel}>STATUS</Text>
         <View style={styles.statsRow}>
           <View style={styles.stat}>
             <Text style={styles.statValue}>{state.reputation}</Text>
             <Text style={styles.statLabel}>REPUTATION</Text>
           </View>
           <View style={styles.stat}>
-            <Text style={[styles.statValue, { color: colors.danger }]}>{state.legal_exposure}</Text>
+            <Text style={[styles.statValue, { color: colors.negative }]}>{state.legal_exposure}</Text>
             <Text style={styles.statLabel}>LEGAL</Text>
           </View>
           <View style={styles.stat}>
@@ -83,7 +83,7 @@ export default function Ledger({ state }: Props) {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.label}>RELATIONSHIPS</Text>
+        <Text style={styles.sectionLabel}>RELATIONSHIPS</Text>
         {Object.entries(state.relationships).map(([key, rel]) => (
           <View key={key} style={styles.row}>
             <Text style={styles.itemName}>{key.replace(/_/g, ' ')}</Text>
@@ -96,7 +96,7 @@ export default function Ledger({ state }: Props) {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.label}>ACTIVE THREADS</Text>
+        <Text style={styles.sectionLabel}>ACTIVE THREADS</Text>
         {state.active_threads.length === 0 && (
           <Text style={styles.emptyText}>No active threads</Text>
         )}
@@ -111,27 +111,31 @@ export default function Ledger({ state }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
-    borderTopWidth: borderWidths.thick,
-    borderTopColor: colors.goldDark,
+    backgroundColor: colors.screenBg,
+    borderTopWidth: 2,
+    borderTopColor: colors.brass,
   },
   content: {
     padding: spacing.lg,
   },
   header: {
     alignItems: 'center',
-    borderBottomWidth: borderWidths.normal,
-    borderBottomColor: colors.goldDark,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.brass,
     paddingBottom: spacing.md,
     marginBottom: spacing.md,
   },
   title: {
-    ...typography.heading,
-    fontSize: 14,
+    fontFamily: fontFamilies.display,
+    fontWeight: '600',
+    fontSize: 16,
+    color: colors.brass,
   },
   subtitle: {
-    ...typography.label,
+    fontFamily: fontFamilies.label,
+    fontWeight: '500',
     fontSize: 9,
+    color: colors.sepia,
     marginTop: 4,
   },
   summary: {
@@ -141,23 +145,39 @@ const styles = StyleSheet.create({
   },
   summaryItem: {
     flex: 1,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.cardBg,
     padding: spacing.sm,
     borderLeftWidth: 2,
-    borderLeftColor: colors.gold,
+    borderLeftColor: colors.brass,
+    marginHorizontal: 2,
   },
   label: {
-    ...typography.label,
-    marginBottom: spacing.xs,
+    fontFamily: fontFamilies.label,
+    fontWeight: '500',
+    fontSize: 9,
+    color: colors.brassEngraved,
+    letterSpacing: 1,
   },
   figure: {
-    ...typography.figure,
+    fontFamily: fontFamilies.mono,
+    fontWeight: '700',
+    fontSize: 16,
+    color: colors.brass,
+    marginTop: 2,
   },
   section: {
-    borderTopWidth: borderWidths.thin,
-    borderTopColor: colors.border,
+    borderTopWidth: 0.5,
+    borderTopColor: colors.brassEngraved,
     paddingTop: spacing.md,
     marginBottom: spacing.md,
+  },
+  sectionLabel: {
+    fontFamily: fontFamilies.label,
+    fontWeight: '600',
+    fontSize: 10,
+    color: colors.brassEngraved,
+    letterSpacing: 2,
+    marginBottom: spacing.sm,
   },
   row: {
     flexDirection: 'row',
@@ -165,10 +185,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 3,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    borderBottomColor: colors.brassEngraved,
   },
   itemName: {
-    ...typography.ledgerItem,
+    fontFamily: fontFamilies.body,
+    fontSize: 13,
+    color: colors.cream,
     flex: 1,
   },
   itemRight: {
@@ -177,25 +199,30 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   itemValue: {
-    ...typography.ledgerItem,
-    color: colors.gold,
+    fontFamily: fontFamilies.mono,
+    fontSize: 13,
+    color: colors.brass,
   },
   positive: {
+    fontFamily: fontFamilies.mono,
     fontSize: 11,
     color: colors.positive,
   },
   negative: {
+    fontFamily: fontFamilies.mono,
     fontSize: 11,
-    color: colors.negative,
+    color: colors.copper,
   },
   emptyText: {
-    ...typography.ledgerItem,
-    color: colors.textMuted,
+    fontFamily: fontFamilies.body,
     fontStyle: 'italic',
+    fontSize: 13,
+    color: colors.sepia,
   },
   opportunity: {
-    ...typography.ledgerItem,
-    color: colors.goldLight,
+    fontFamily: fontFamilies.body,
+    fontSize: 13,
+    color: colors.brass,
     paddingVertical: 2,
   },
   statsRow: {
@@ -204,32 +231,41 @@ const styles = StyleSheet.create({
   },
   stat: {
     alignItems: 'center',
-    backgroundColor: colors.surface,
+    backgroundColor: colors.cardBg,
     padding: spacing.sm,
     flex: 1,
     marginHorizontal: 4,
+    borderRadius: borderRadius.sm,
   },
   statValue: {
-    ...typography.figure,
+    fontFamily: fontFamilies.mono,
+    fontWeight: '700',
     fontSize: 18,
+    color: colors.cream,
   },
   statLabel: {
-    ...typography.label,
+    fontFamily: fontFamilies.label,
+    fontWeight: '500',
     fontSize: 7,
+    color: colors.brassEngraved,
+    letterSpacing: 1,
   },
   relStatus: {
-    fontSize: 10,
-    color: colors.goldLight,
+    fontFamily: fontFamilies.body,
     fontStyle: 'italic',
+    fontSize: 10,
+    color: colors.brass,
   },
   relScore: {
+    fontFamily: fontFamilies.label,
     fontSize: 10,
-    color: colors.textMuted,
+    color: colors.sepia,
     marginLeft: spacing.sm,
   },
   thread: {
-    ...typography.ledgerItem,
-    color: colors.goldLight,
+    fontFamily: fontFamilies.body,
+    fontSize: 13,
+    color: colors.brass,
     paddingVertical: 2,
   },
 });

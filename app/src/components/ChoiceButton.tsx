@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import { colors, typography, spacing, borderWidths, borderRadius } from '../theme/gildedAge';
+import { colors, spacing, borderRadius, fontFamilies } from '../theme/gildedAge';
 import { Choice } from '../types/game';
 
 interface Props {
@@ -27,9 +27,9 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    backgroundColor: colors.surface,
-    borderWidth: borderWidths.normal,
-    borderColor: colors.border,
+    backgroundColor: colors.cardBg,
+    borderWidth: 1,
+    borderColor: colors.brassEngraved,
     borderRadius: borderRadius.md,
     padding: spacing.md,
     marginBottom: spacing.sm,
@@ -38,13 +38,18 @@ const styles = StyleSheet.create({
     opacity: 0.4,
   },
   letter: {
-    ...typography.figure,
-    color: colors.goldDark,
+    fontFamily: fontFamilies.display,
+    fontWeight: '700',
+    fontSize: 18,
+    color: colors.brass,
     marginRight: spacing.sm,
     minWidth: 24,
   },
   text: {
-    ...typography.choice,
+    fontFamily: fontFamilies.body,
+    fontSize: 15,
+    lineHeight: 22,
+    color: colors.cream,
     flex: 1,
   },
 });

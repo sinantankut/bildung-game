@@ -1,56 +1,118 @@
 export const colors = {
-  background: '#1a1208',        // dark wood
-  surface: '#231a0e',           // slightly lighter card surface
-  surfaceLight: '#2a1f0a',      // hover/active surface
-  gold: '#d4af37',              // primary accent — gold leaf
-  goldLight: '#c9a84c',         // lighter gold
-  goldDark: '#8b6914',          // muted gold for borders
-  text: '#e8dcc8',              // warm off-white (parchment)
-  textMuted: '#8b7355',         // muted brown for secondary text
-  positive: '#4a8c4a',          // green for gains
-  negative: '#c94a4a',          // red for losses
-  border: '#5a4a2a',            // subtle border
-  danger: '#8b3a3a',            // legal exposure / danger
+  // Backgrounds
+  screenBg: '#1b171d',            // charcoal/screen-bg
+  cardBg: '#2a1f18',              // walnut/card-bg
+  darkerBar: '#2c1f0e',           // walnut/darker-bar — toolbars, headers
+
+  // Accents
+  brass: '#c8a24c',               // brass/chrome — primary accent, headings, borders
+  copper: '#b8572a',              // copper/accent — CTAs, active states
+  brassEngraved: '#a0845c',       // brass/engraved-label — muted borders, engraved text
+
+  // Text
+  cream: '#eee8e0',               // cream/tape — body text
+  newsprint: '#e6d0ac',           // newsprint/tape-aged — secondary text, paper backgrounds
+  ink: '#1a1008',                 // ink/lamp-black — body text on light backgrounds
+  sepia: '#6b5640',               // sepia/ink-faded — labels, metadata
+
+  // Status
+  positive: '#2d5a27',            // forest-green/positive — gains
+  negative: '#9f392f',            // red — losses, legal risk
+
+  // Glass effects
+  glassFrosted: 'rgba(238,232,224,0.08)',   // subtle overlay
+  glassBackdrop: 'rgba(27,23,29,0.85)',      // modal backdrop
+
+  // ── backward-compat aliases (remove once all components updated) ──
+  background: '#1b171d' as string,
+  surface: '#2a1f18' as string,
+  surfaceLight: '#2c1f0e' as string,
+  gold: '#c8a24c' as string,
+  goldDark: '#a0845c' as string,
+  goldLight: '#b8572a' as string,
+  text: '#eee8e0' as string,
+  textMuted: '#6b5640' as string,
+  border: '#a0845c' as string,
+  danger: '#9f392f' as string,
+};
+
+export const fontFamilies = {
+  display: 'PlayfairDisplay',
+  body: 'Lora',
+  mono: 'CourierPrime',
+  label: 'Inter',
 };
 
 export const typography = {
-  heading: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 18,
+  hero: {
+    fontFamily: fontFamilies.display,
     fontWeight: '700' as const,
-    color: colors.gold,
-    letterSpacing: 1,
-    textTransform: 'uppercase' as const,
+    fontSize: 28,
+    lineHeight: 36,
+    color: colors.brass,
+  },
+  heading: {
+    fontFamily: fontFamilies.display,
+    fontWeight: '600' as const,
+    fontSize: 20,
+    lineHeight: 28,
+    color: colors.brass,
+  },
+  subhead: {
+    fontFamily: fontFamilies.display,
+    fontWeight: '600' as const,
+    fontSize: 16,
+    lineHeight: 22,
+    color: colors.brass,
   },
   body: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.body,
+    fontWeight: '400' as const,
     fontSize: 16,
-    lineHeight: 26,
-    color: colors.text,
+    lineHeight: 24,
+    color: colors.cream,
+  },
+  tickerData: {
+    fontFamily: fontFamilies.mono,
+    fontWeight: '400' as const,
+    fontSize: 14,
+    lineHeight: 18,
+    color: colors.cream,
+  },
+  button: {
+    fontFamily: fontFamilies.body,
+    fontWeight: '500' as const,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.cream,
   },
   label: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 10,
-    color: colors.textMuted,
-    letterSpacing: 3,
-    textTransform: 'uppercase' as const,
+    fontFamily: fontFamilies.label,
+    fontWeight: '500' as const,
+    fontSize: 11,
+    lineHeight: 14,
+    color: colors.sepia,
   },
+
+  // ── backward-compat aliases (remove once all components updated) ──
   figure: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 22,
+    fontFamily: fontFamilies.mono,
     fontWeight: '700' as const,
-    color: colors.gold,
+    fontSize: 16,
+    color: colors.brass,
   },
   choice: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.body,
+    fontWeight: '400' as const,
     fontSize: 15,
     lineHeight: 22,
-    color: colors.text,
+    color: colors.cream,
   },
   ledgerItem: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.body,
+    fontWeight: '400' as const,
     fontSize: 13,
-    color: colors.text,
+    color: colors.cream,
   },
 };
 
@@ -71,4 +133,5 @@ export const borderWidths = {
 export const borderRadius = {
   sm: 2,
   md: 4,
+  lg: 8,
 };

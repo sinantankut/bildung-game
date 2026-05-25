@@ -6,7 +6,7 @@ import SceneIllustration from '../components/SceneIllustration';
 import ChoiceList from '../components/ChoiceList';
 import Ledger from '../components/Ledger';
 import EndScreen from '../components/EndScreen';
-import { colors } from '../theme/gildedAge';
+import { colors, fontFamilies } from '../theme/gildedAge';
 
 export default function GameScreen() {
   const { uiState, chooseOption, startGame } = useGame();
@@ -15,11 +15,13 @@ export default function GameScreen() {
   if (uiState.error) {
     return (
       <View style={styles.centered}>
-        <Text style={{ color: colors.negative, fontFamily: 'Georgia', fontSize: 16 }}>
+        <Text style={{ color: colors.copper, fontFamily: fontFamilies.body, fontSize: 16 }}>
           {uiState.error}
         </Text>
-        <Text style={{ color: colors.text, fontFamily: 'Georgia', marginTop: 16 }}
-          onPress={startGame}>
+        <Text
+          style={{ color: colors.cream, fontFamily: fontFamilies.body, marginTop: 16 }}
+          onPress={startGame}
+        >
           Tap to retry
         </Text>
       </View>
@@ -43,7 +45,7 @@ export default function GameScreen() {
       {uiState.loading && (
         <ActivityIndicator
           size="small"
-          color={colors.gold}
+          color={colors.brass}
           style={styles.loader}
         />
       )}
@@ -83,11 +85,11 @@ export default function GameScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.screenBg,
   },
   centered: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.screenBg,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 32,
@@ -97,21 +99,21 @@ const styles = StyleSheet.create({
   },
   swipeHint: {
     textAlign: 'center',
-    color: colors.textMuted,
-    fontFamily: 'Georgia',
+    color: colors.sepia,
+    fontFamily: fontFamilies.body,
     fontSize: 11,
     letterSpacing: 2,
     paddingVertical: 8,
-    backgroundColor: colors.background,
+    backgroundColor: colors.screenBg,
   },
   modalContainer: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.screenBg,
   },
   closeLedger: {
     textAlign: 'center',
-    color: colors.goldDark,
-    fontFamily: 'Georgia',
+    color: colors.brassEngraved,
+    fontFamily: fontFamilies.body,
     fontSize: 11,
     letterSpacing: 2,
     paddingVertical: 12,

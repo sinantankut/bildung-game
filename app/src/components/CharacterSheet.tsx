@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Modal, StyleSheet } from 'react-native';
-import { colors, typography, spacing, borderRadius } from '../theme/gildedAge';
+import { colors, spacing, borderRadius, fontFamilies } from '../theme/gildedAge';
 import AttributeBar from './AttributeBar';
 
 interface Props {
@@ -18,11 +18,11 @@ interface Props {
 }
 
 const STAT_COLORS: Record<string, string> = {
-  ACUMEN: '#d4af37',
-  CUNNING: '#8b4513',
-  CHARISMA: '#cd5c5c',
-  STEEL: '#708090',
-  ERUDITION: '#4682b4',
+  ACUMEN: colors.brass,
+  CUNNING: colors.copper,
+  CHARISMA: '#263f5c',
+  STEEL: '#8f2b1e',
+  ERUDITION: '#2d5a27',
 };
 
 const STAT_LABELS: Record<string, string> = {
@@ -58,7 +58,7 @@ export default function CharacterSheet({
             <Text style={styles.sectionTitle}>ATTRIBUTES</Text>
             {Object.entries(attributes).map(([key, val]) => (
               <View key={key} style={styles.statBlock}>
-                <AttributeBar name={key} value={val} color={STAT_COLORS[key] || colors.gold} />
+                <AttributeBar name={key} value={val} color={STAT_COLORS[key] || colors.brass} />
                 <Text style={styles.statLabel}>{STAT_LABELS[key] || ''}</Text>
               </View>
             ))}
@@ -67,7 +67,9 @@ export default function CharacterSheet({
             <Text style={styles.sectionTitle}>TRAITS</Text>
             <View style={styles.traitRow}>
               {traits.length === 0 && (
-                <Text style={styles.emptyText}>No traits yet — your choices will define Frank's character.</Text>
+                <Text style={styles.emptyText}>
+                  No traits yet — your choices will define Frank's character.
+                </Text>
               )}
               {traits.map((t) => (
                 <View key={t} style={styles.traitTag}>
@@ -81,7 +83,7 @@ export default function CharacterSheet({
             <View style={styles.statusGrid}>
               <View style={styles.statusItem}>
                 <Text style={styles.statusLabel}>Reputation</Text>
-                <Text style={[styles.statusValue, reputation < 30 && { color: colors.negative }]}>
+                <Text style={[styles.statusValue, reputation < 30 && { color: colors.copper }]}>
                   {reputation}
                 </Text>
               </View>
@@ -93,7 +95,7 @@ export default function CharacterSheet({
               </View>
               <View style={styles.statusItem}>
                 <Text style={styles.statusLabel}>Leverage</Text>
-                <Text style={[styles.statusValue, leverageGauge > 70 && { color: colors.negative }]}>
+                <Text style={[styles.statusValue, leverageGauge > 70 && { color: colors.copper }]}>
                   {leverageGauge}
                 </Text>
               </View>
@@ -114,15 +116,15 @@ export default function CharacterSheet({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: colors.glassBackdrop,
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: colors.surface,
-    borderTopLeftRadius: borderRadius.md,
-    borderTopRightRadius: borderRadius.md,
+    backgroundColor: colors.cardBg,
+    borderTopLeftRadius: borderRadius.lg,
+    borderTopRightRadius: borderRadius.lg,
     borderTopWidth: 2,
-    borderColor: colors.goldDark,
+    borderColor: colors.brass,
     maxHeight: '85%',
   },
   header: {
@@ -131,25 +133,26 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     padding: spacing.lg,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    borderBottomColor: colors.brassEngraved,
   },
   name: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.display,
+    fontWeight: '600',
     fontSize: 18,
-    fontWeight: '700',
-    color: colors.gold,
+    color: colors.brass,
   },
   subtitle: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 12,
-    color: colors.textMuted,
+    fontFamily: fontFamilies.body,
     fontStyle: 'italic',
+    fontSize: 12,
+    color: colors.sepia,
+    marginTop: 2,
   },
   closeBtn: {
     padding: spacing.sm,
   },
   closeText: {
-    color: colors.textMuted,
+    color: colors.sepia,
     fontSize: 20,
   },
   body: {
@@ -160,23 +163,25 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xl * 2,
   },
   sectionTitle: {
-    ...typography.label,
+    fontFamily: fontFamilies.label,
+    fontWeight: '600',
     fontSize: 11,
-    color: colors.goldDark,
+    color: colors.brass,
     marginTop: spacing.lg,
     marginBottom: spacing.sm,
-    borderBottomWidth: 0.5,
-    borderBottomColor: colors.border,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.brassEngraved,
     paddingBottom: 4,
+    letterSpacing: 2,
   },
   statBlock: {
     marginBottom: spacing.xs,
   },
   statLabel: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 10,
-    color: colors.textMuted,
+    fontFamily: fontFamilies.body,
     fontStyle: 'italic',
+    fontSize: 10,
+    color: colors.sepia,
     marginBottom: 8,
     marginLeft: 70,
     lineHeight: 16,
@@ -187,23 +192,24 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   traitTag: {
-    backgroundColor: colors.surfaceLight,
+    backgroundColor: colors.newsprint,
     borderWidth: 1,
-    borderColor: colors.goldDark,
-    borderRadius: borderRadius.sm,
+    borderColor: colors.brassEngraved,
+    borderRadius: borderRadius.md,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
   traitText: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 13,
-    color: colors.gold,
+    fontFamily: fontFamilies.body,
+    fontWeight: '500',
+    fontSize: 12,
+    color: colors.ink,
   },
   emptyText: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 13,
+    fontFamily: fontFamilies.body,
     fontStyle: 'italic',
-    color: colors.textMuted,
+    fontSize: 13,
+    color: colors.sepia,
   },
   statusGrid: {
     flexDirection: 'row',
@@ -213,22 +219,23 @@ const styles = StyleSheet.create({
   statusItem: {
     flex: 1,
     minWidth: 80,
-    backgroundColor: colors.background,
+    backgroundColor: colors.screenBg,
     padding: spacing.sm,
     borderRadius: borderRadius.sm,
     alignItems: 'center',
   },
   statusLabel: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.label,
+    fontWeight: '500',
     fontSize: 9,
-    color: colors.textMuted,
+    color: colors.brassEngraved,
     letterSpacing: 1,
   },
   statusValue: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 20,
+    fontFamily: fontFamilies.mono,
+    fontSize: 18,
     fontWeight: '700',
-    color: colors.text,
+    color: colors.cream,
     marginTop: 2,
   },
 });

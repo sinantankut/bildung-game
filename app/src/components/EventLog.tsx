@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
-import { colors, typography, spacing } from '../theme/gildedAge';
+import { colors, spacing, fontFamilies } from '../theme/gildedAge';
 import type { EventLogEntry } from '../types/simulation';
 
 interface Props {
@@ -39,30 +39,32 @@ export default function EventLog({ events }: Props) {
 const styles = StyleSheet.create({
   container: {
     maxHeight: 72,
-    backgroundColor: colors.background,
-    borderTopWidth: 0.5,
-    borderTopColor: colors.border,
+    backgroundColor: colors.screenBg,
+    borderTopWidth: 1,
+    borderTopColor: colors.brassEngraved,
   },
   scroll: {
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
   },
   line: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.body,
     fontSize: 11,
-    color: colors.textMuted,
+    color: colors.sepia,
     lineHeight: 16,
   },
   major: {
-    color: colors.gold,
+    color: colors.brass,
     fontWeight: '700',
   },
   cataclysmic: {
-    color: colors.negative,
+    color: colors.copper,
     fontWeight: '700',
   },
   date: {
-    color: colors.goldDark,
+    fontFamily: fontFamilies.label,
+    fontWeight: '500',
     fontSize: 10,
+    color: colors.brassEngraved,
   },
 });

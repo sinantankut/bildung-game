@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, Modal, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, Modal, StyleSheet } from 'react-native';
 import { useSim } from '../state/SimContext';
 import GameClock from '../components/GameClock';
+import PortfolioSummary from '../components/PortfolioSummary';
 import MarketOverview from '../components/MarketOverview';
 import EventLog from '../components/EventLog';
 import TradeModal from '../components/TradeModal';
@@ -9,7 +10,7 @@ import PriceChartModal from '../components/PriceChartModal';
 import NarrativeModal from '../components/NarrativeModal';
 import CharacterSheet from '../components/CharacterSheet';
 import PhiladelphiaMap from '../components/PhiladelphiaMap';
-import { colors, typography, spacing } from '../theme/gildedAge';
+import { colors, spacing, fontFamilies } from '../theme/gildedAge';
 
 export default function SimulationScreen() {
   const {
@@ -38,13 +39,6 @@ export default function SimulationScreen() {
   const position = positions.find((p) => p.ticker === selectedTicker);
   const maxSellQty = position?.quantity || 0;
 
-  const totalPnl = positions.reduce((sum, p) => sum + p.unrealized_pnl, 0);
-  const pnlColor = totalPnl >= 0 ? colors.positive : colors.negative;
-
-  const handleTickerSelect = (ticker: string) => {
-    selectTicker(ticker);
-  };
-
   const handleTradePress = (side: 'buy' | 'sell') => {
     if (!selectedTicker) return;
     if (side === 'sell' && maxSellQty <= 0) return;
@@ -59,9 +53,6 @@ export default function SimulationScreen() {
     setShowTrade(false);
   };
 
-  const formatCurrency = (n: number) =>
-    '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
-
   return (
     <View style={styles.container}>
       {/* Connection banner */}
@@ -73,7 +64,7 @@ export default function SimulationScreen() {
         </TouchableOpacity>
       )}
 
-      {/* Top bar: clock + net worth */}
+      {/* Top bar: GameClock (nameplate style) */}
       <View style={styles.topBar}>
         <GameClock
           date={currentDate}
@@ -84,50 +75,25 @@ export default function SimulationScreen() {
           onResume={resumeSim}
           onSetSpeed={setSpeed}
         />
-        <View style={styles.netWorthBadge}>
-          <Text style={styles.nwLabel}>NET WORTH</Text>
-          <Text style={styles.nwValue}>{formatCurrency(netWorth)}</Text>
-        </View>
       </View>
 
-      {/* Portfolio strip */}
-      <View style={styles.portfolioStrip}>
-        <View style={styles.portfolioItem}>
-          <Text style={styles.portfolioLabel}>CASH</Text>
-          <Text style={styles.portfolioValue}>{formatCurrency(cash)}</Text>
-        </View>
-        {loanBalance > 0 && (
-          <View style={styles.portfolioItem}>
-            <Text style={styles.portfolioLabel}>LOANS</Text>
-            <Text style={[styles.portfolioValue, { color: colors.negative }]}>
-              -{formatCurrency(loanBalance)}
-            </Text>
-          </View>
-        )}
-        <View style={styles.portfolioItem}>
-          <Text style={styles.portfolioLabel}>P&L</Text>
-          <Text style={[styles.portfolioValue, { color: pnlColor }]}>
-            {totalPnl >= 0 ? '+' : '-'}{formatCurrency(Math.abs(totalPnl))}
-          </Text>
-        </View>
-        <View style={styles.portfolioItem}>
-          <Text style={styles.portfolioLabel}>CREDIT</Text>
-          <Text style={styles.portfolioValue}>{formatCurrency(effectiveCredit)}</Text>
-        </View>
-        {marketInsight ? (
-          <Text style={styles.insightText} numberOfLines={1}>"{marketInsight}"</Text>
-        ) : null}
-        {steelProtection ? (
-          <Text style={styles.steelTag}>STEEL</Text>
-        ) : null}
-      </View>
+      {/* Portfolio chip */}
+      <PortfolioSummary
+        netWorth={netWorth}
+        cash={cash}
+        loanBalance={loanBalance}
+        positions={positions}
+        effectiveCredit={effectiveCredit}
+        steelProtection={steelProtection}
+        marketInsight={marketInsight}
+      />
 
       {/* Main: Market Overview */}
       <MarketOverview
         stocks={stocks}
         bonds={bonds}
         selectedTicker={selectedTicker}
-        onSelectTicker={handleTickerSelect}
+        onSelectTicker={selectTicker}
       />
 
       {/* Event log */}
@@ -142,7 +108,7 @@ export default function SimulationScreen() {
               <Text style={styles.tradePrice}>${selectedAsset.price.toFixed(2)}</Text>
             )}
             {position && (
-              <Text style={styles.positionText}>Own: {position.quantity}</Text>
+              <Text style={styles.positionText}>{position.quantity} sh.</Text>
             )}
           </View>
         ) : (
@@ -151,7 +117,7 @@ export default function SimulationScreen() {
 
         {selectedTicker && (
           <TouchableOpacity style={styles.toolBtn} onPress={() => setShowChart(true)}>
-            <Text style={styles.toolBtnText}>CHART</Text>
+            <Text style={styles.toolBtnText}>CHT</Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity
@@ -248,109 +214,37 @@ export default function SimulationScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.screenBg,
   },
   connectBanner: {
-    backgroundColor: colors.danger,
+    backgroundColor: colors.negative,
     paddingVertical: spacing.xs,
     alignItems: 'center',
   },
   connectText: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.label,
     fontSize: 12,
-    color: colors.text,
+    color: colors.cream,
   },
 
   /* Top bar */
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderBottomWidth: 0.5,
-    borderBottomColor: colors.border,
-  },
-  netWorthBadge: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: 6,
-    paddingRight: spacing.sm,
-    borderLeftWidth: 0.5,
-    borderLeftColor: colors.border,
-    paddingLeft: spacing.sm,
-  },
-  nwLabel: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 8,
-    color: colors.textMuted,
-    letterSpacing: 2,
-  },
-  nwValue: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 15,
-    fontWeight: '700',
-    color: colors.gold,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.brass,
   },
 
-  /* Portfolio strip */
-  portfolioStrip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 6,
-    backgroundColor: colors.surface,
-    borderBottomWidth: 0.5,
-    borderBottomColor: colors.border,
-    gap: spacing.sm,
-  },
-  portfolioItem: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: 4,
-  },
-  portfolioLabel: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 9,
-    color: colors.textMuted,
-    letterSpacing: 1,
-  },
-  portfolioValue: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 12,
-    fontWeight: '700',
-    color: colors.text,
-  },
-  insightText: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 10,
-    color: colors.gold,
-    fontStyle: 'italic',
-    flex: 1,
-    textAlign: 'right',
-  },
-  steelTag: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 8,
-    color: colors.positive,
-    fontWeight: '700',
-    letterSpacing: 1,
-    borderWidth: 0.5,
-    borderColor: colors.positive,
-    borderRadius: 2,
-    paddingHorizontal: 4,
-    paddingVertical: 1,
-  },
-
-  /* Toolbar */
+  /* Bottom toolbar */
   toolbar: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
-    backgroundColor: colors.surface,
-    borderTopWidth: 0.5,
-    borderTopColor: colors.border,
-    gap: spacing.xs,
+    backgroundColor: colors.darkerBar,
+    borderTopWidth: 1,
+    borderTopColor: colors.brass,
+    gap: 6,
   },
   tradeInfo: {
     flex: 1,
@@ -360,32 +254,32 @@ const styles = StyleSheet.create({
   },
   hintText: {
     flex: 1,
-    fontFamily: 'Georgia, serif',
-    fontSize: 11,
-    color: colors.textMuted,
+    fontFamily: fontFamilies.body,
     fontStyle: 'italic',
+    fontSize: 11,
+    color: colors.sepia,
   },
   tradeTicker: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.display,
+    fontWeight: '600',
     fontSize: 14,
-    fontWeight: '700',
-    color: colors.gold,
+    color: colors.brass,
   },
   tradePrice: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.mono,
     fontSize: 13,
-    color: colors.text,
+    color: colors.cream,
   },
   positionText: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.label,
     fontSize: 11,
-    color: colors.textMuted,
+    color: colors.brassEngraved,
   },
   actionBtn: {
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: 14,
     paddingVertical: 6,
-    borderRadius: 2,
-    minWidth: 52,
+    borderRadius: 4,
+    minWidth: 48,
     alignItems: 'center',
   },
   disabled: {
@@ -395,73 +289,77 @@ const styles = StyleSheet.create({
     backgroundColor: colors.positive,
   },
   sellBtn: {
-    backgroundColor: colors.negative,
+    backgroundColor: colors.copper,
   },
   actionBtnText: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 12,
-    fontWeight: '700',
-    color: colors.text,
+    fontFamily: fontFamilies.body,
+    fontWeight: '500',
+    fontSize: 11,
+    color: colors.cream,
+    letterSpacing: 1,
   },
   toolBtn: {
     paddingHorizontal: spacing.sm,
     paddingVertical: 6,
-    borderRadius: 2,
-    borderWidth: 0.5,
-    borderColor: colors.border,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: colors.brassEngraved,
   },
   toolBtnText: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.label,
+    fontWeight: '500',
     fontSize: 10,
-    color: colors.textMuted,
+    color: colors.sepia,
     letterSpacing: 1,
   },
   toolbarSep: {
-    width: 0.5,
+    width: 1,
     height: 18,
-    backgroundColor: colors.border,
+    backgroundColor: colors.brassEngraved,
   },
   charBtn: {
-    borderColor: colors.goldDark,
+    borderColor: colors.brass,
   },
   charBtnText: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.label,
     fontSize: 10,
-    color: colors.goldDark,
+    color: colors.brass,
     letterSpacing: 1,
-    fontWeight: '700',
+    fontWeight: '600',
   },
 
   /* Map modal */
   mapModalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: colors.glassBackdrop,
     justifyContent: 'flex-end',
   },
   mapModalSheet: {
-    backgroundColor: colors.surface,
-    borderTopLeftRadius: 4,
-    borderTopRightRadius: 4,
+    backgroundColor: colors.cardBg,
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
     borderTopWidth: 2,
-    borderColor: colors.goldDark,
-    maxHeight: '70%',
+    borderColor: colors.brass,
+    maxHeight: '85%',
   },
   mapModalHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: spacing.sm,
+    paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
-    borderBottomWidth: 0.5,
-    borderBottomColor: colors.border,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.brassEngraved,
   },
   mapModalTitle: {
-    ...typography.heading,
-    fontSize: 14,
+    fontFamily: fontFamilies.display,
+    fontWeight: '600',
+    fontSize: 16,
+    color: colors.brass,
   },
   mapModalClose: {
-    color: colors.textMuted,
-    fontSize: 16,
+    color: colors.sepia,
+    fontSize: 18,
     padding: spacing.xs,
   },
 });

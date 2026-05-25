@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { colors, typography, spacing } from '../theme/gildedAge';
+import { colors, typography, spacing, fontFamilies } from '../theme/gildedAge';
 
 interface Props {
   date: string;
@@ -17,25 +17,31 @@ const SPEEDS = [1, 2, 4, 8];
 export default function GameClock({ date, gameSpeed, paused, connected, onPause, onResume, onSetSpeed }: Props) {
   return (
     <View style={styles.row}>
+      {/* Live indicator + date */}
       <View style={styles.leftGroup}>
-        <View style={[styles.dot, { backgroundColor: connected ? colors.positive : colors.negative }]} />
+        <View style={[styles.liveDot, { backgroundColor: connected ? colors.positive : colors.negative }]} />
         <Text style={styles.date}>{date}</Text>
       </View>
 
+      {/* Speed controls */}
       <View style={styles.speedGroup}>
-        {SPEEDS.map((s) => (
-          <TouchableOpacity
-            key={s}
-            style={[styles.speedBtn, gameSpeed === s && !paused && styles.speedBtnActive]}
-            onPress={() => { onSetSpeed(s); if (paused) onResume(); }}
-          >
-            <Text style={[styles.speedText, gameSpeed === s && !paused && styles.speedTextActive]}>
-              {s}x
-            </Text>
-          </TouchableOpacity>
-        ))}
+        {SPEEDS.map((s) => {
+          const active = gameSpeed === s && !paused;
+          return (
+            <TouchableOpacity
+              key={s}
+              style={[styles.speedChip, active && styles.speedChipActive]}
+              onPress={() => { onSetSpeed(s); if (paused) onResume(); }}
+            >
+              <Text style={[styles.speedText, active && styles.speedTextActive]}>
+                {s}x
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
       </View>
 
+      {/* Pause/Play */}
       <TouchableOpacity
         style={[styles.pauseBtn, paused && styles.pauseBtnActive]}
         onPress={paused ? onResume : onPause}
@@ -53,58 +59,65 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
+    backgroundColor: colors.darkerBar,
   },
   leftGroup: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
+    marginRight: spacing.sm,
   },
-  dot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
+  liveDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
   },
   date: {
-    ...typography.label,
-    fontSize: 13,
-    color: colors.text,
-    letterSpacing: 1,
+    fontFamily: fontFamilies.display,
+    fontWeight: '600',
+    fontSize: 14,
+    color: colors.cream,
   },
   speedGroup: {
     flexDirection: 'row',
-    gap: 3,
+    gap: 4,
   },
-  speedBtn: {
-    paddingHorizontal: 7,
+  speedChip: {
+    paddingHorizontal: 8,
     paddingVertical: 3,
-    borderRadius: 2,
-    borderWidth: 0.5,
-    borderColor: colors.border,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: colors.brassEngraved,
+    backgroundColor: colors.cardBg,
   },
-  speedBtnActive: {
-    borderColor: colors.gold,
-    backgroundColor: colors.surfaceLight,
+  speedChipActive: {
+    borderColor: colors.brass,
+    backgroundColor: colors.brass,
   },
   speedText: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.label,
+    fontWeight: '500',
     fontSize: 11,
-    color: colors.textMuted,
+    color: colors.sepia,
   },
   speedTextActive: {
-    color: colors.gold,
+    color: colors.screenBg,
   },
   pauseBtn: {
     paddingHorizontal: 10,
     paddingVertical: 3,
-    borderRadius: 2,
-    borderWidth: 0.5,
-    borderColor: colors.border,
+    marginLeft: spacing.sm,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: colors.brassEngraved,
   },
   pauseBtnActive: {
-    borderColor: colors.gold,
+    borderColor: colors.copper,
+    backgroundColor: colors.copper,
   },
   pauseText: {
-    color: colors.gold,
+    fontFamily: fontFamilies.label,
     fontSize: 14,
+    color: colors.brass,
   },
 });

@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { colors, typography, spacing, borderWidths, borderRadius } from '../theme/gildedAge';
+import { colors, typography, spacing } from '../theme/gildedAge';
+import { BrassRule, CornerBracket } from '../theme/ornaments';
 
 interface Props {
   onStart: () => void;
@@ -10,26 +11,61 @@ interface Props {
 export default function TitleScreen({ onStart, loading }: Props) {
   return (
     <View style={styles.container}>
-      <View style={styles.ornamentTop} />
-      <Text style={styles.title}>THE FINANCIER</Text>
-      <View style={styles.ornament} />
-      <Text style={styles.subtitle}>A Novel of Gilded Age Philadelphia</Text>
-      <Text style={styles.author}>Based on the novel by Theodore Dreiser</Text>
+      {/* Top ornament */}
+      <View style={styles.ornamentTop}>
+        <BrassRule width={180} />
+      </View>
 
-      <View style={styles.spacer} />
+      {/* Title block with corner brackets */}
+      <View style={styles.titleBlock}>
+        <View style={styles.cornerRow}>
+          <CornerBracket variant="tl" size={16} />
+          <View style={{ flex: 1 }} />
+          <CornerBracket variant="tr" size={16} />
+        </View>
 
+        <Text style={styles.title}>THE FINANCIER</Text>
+
+        <View style={styles.ruleWrap}>
+          <BrassRule width={120} />
+        </View>
+
+        <Text style={styles.subtitle}>A Novel of Finance</Text>
+        <Text style={styles.location}>PHILADELPHIA, 1850</Text>
+
+        <View style={styles.cornerRow}>
+          <CornerBracket variant="bl" size={16} />
+          <View style={{ flex: 1 }} />
+          <CornerBracket variant="br" size={16} />
+        </View>
+      </View>
+
+      {/* BEGIN button — wax seal style */}
       <TouchableOpacity
-        style={[styles.button, loading && styles.buttonDisabled]}
+        style={[styles.sealButton, loading && styles.sealDisabled]}
         onPress={onStart}
         disabled={loading}
+        activeOpacity={0.7}
       >
-        <Text style={styles.buttonText}>
-          {loading ? 'Loading...' : 'BEGIN'}
-        </Text>
+        <View style={styles.sealOuter}>
+          <View style={styles.sealInner}>
+            <Text style={styles.sealText}>
+              {loading ? '...' : 'BEGIN'}
+            </Text>
+          </View>
+        </View>
       </TouchableOpacity>
 
-      <Text style={styles.footer}>You are Frank Algernon Cowperwood.</Text>
-      <Text style={styles.footerSub}>Age 13. Philadelphia, 1850. Your choices shape the man. Your trades shape a fortune.</Text>
+      <Text style={styles.tapHint}>TAP TO BEGIN</Text>
+
+      {/* Footer */}
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>You are Frank Algernon Cowperwood.</Text>
+        <Text style={styles.footerSub}>
+          Age 13. Philadelphia, 1850.{'\n'}
+          Your choices shape the man. Your trades shape a fortune.
+        </Text>
+      </View>
     </View>
   );
 }
@@ -37,73 +73,115 @@ export default function TitleScreen({ onStart, loading }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.screenBg,
     justifyContent: 'center',
     alignItems: 'center',
     padding: spacing.xl,
   },
   ornamentTop: {
-    width: 120,
-    height: 1,
-    backgroundColor: colors.gold,
     marginBottom: spacing.lg,
+    alignItems: 'center',
+  },
+
+  /* Title block */
+  titleBlock: {
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.lg,
+    alignItems: 'center',
+  },
+  cornerRow: {
+    flexDirection: 'row',
+    width: '100%',
   },
   title: {
-    ...typography.heading,
-    fontSize: 36,
-    color: colors.gold,
-    letterSpacing: 8,
+    ...typography.hero,
+    fontSize: 30,
+    color: colors.brass,
+    letterSpacing: 6,
+    textAlign: 'center',
   },
-  ornament: {
-    width: 60,
-    height: 2,
-    backgroundColor: colors.gold,
-    marginVertical: spacing.lg,
+  ruleWrap: {
+    marginVertical: spacing.md,
+    alignItems: 'center',
   },
   subtitle: {
     ...typography.body,
-    fontSize: 14,
-    color: colors.textMuted,
     fontStyle: 'italic',
+    fontSize: 14,
+    color: colors.sepia,
+    marginBottom: spacing.xs,
   },
-  author: {
-    ...typography.label,
-    marginTop: spacing.xs,
-    fontSize: 10,
+  location: {
+    fontFamily: 'Inter',
+    fontSize: 9,
+    color: colors.sepia,
+    letterSpacing: 3,
+    opacity: 0.5,
   },
-  spacer: {
-    height: 80,
+
+  /* Wax seal BEGIN button */
+  sealButton: {
+    marginTop: spacing.xl,
+    marginBottom: spacing.sm,
   },
-  button: {
-    borderWidth: borderWidths.thick,
-    borderColor: colors.gold,
-    borderRadius: borderRadius.md,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.xl * 3,
-    backgroundColor: colors.surface,
-  },
-  buttonDisabled: {
+  sealDisabled: {
     opacity: 0.4,
   },
-  buttonText: {
-    ...typography.heading,
-    fontSize: 18,
-    letterSpacing: 6,
+  sealOuter: {
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    borderWidth: 3,
+    borderColor: colors.brass,
+    backgroundColor: colors.cardBg,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
+  sealInner: {
+    width: 74,
+    height: 74,
+    borderRadius: 37,
+    borderWidth: 2,
+    borderColor: colors.brassEngraved,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  sealText: {
+    ...typography.button,
+    fontSize: 16,
+    color: colors.brass,
+    letterSpacing: 4,
+  },
+  tapHint: {
+    fontFamily: 'Inter',
+    fontSize: 10,
+    color: colors.sepia,
+    letterSpacing: 3,
+    opacity: 0.6,
+    marginBottom: spacing.xl,
+  },
+
+  /* Footer */
   footer: {
+    position: 'absolute',
+    bottom: spacing.xl * 2,
+    alignItems: 'center',
+    paddingHorizontal: spacing.xl,
+  },
+  footerText: {
     ...typography.body,
     fontSize: 13,
-    color: colors.textMuted,
-    marginTop: spacing.xl * 2,
+    color: colors.sepia,
+    textAlign: 'center',
+    marginBottom: spacing.xs,
   },
   footerSub: {
     ...typography.body,
     fontSize: 11,
-    color: colors.textMuted,
-    marginTop: spacing.xs,
+    color: colors.sepia,
     fontStyle: 'italic',
     textAlign: 'center',
-    maxWidth: 300,
     lineHeight: 18,
+    opacity: 0.7,
   },
 });

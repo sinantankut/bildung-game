@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, Modal, StyleSheet, Dimensions } from 'react-native';
 import Svg, { Polyline, Line, Text as SvgText } from 'react-native-svg';
-import { colors, typography, spacing, borderRadius } from '../theme/gildedAge';
+import { colors, spacing, borderRadius, fontFamilies } from '../theme/gildedAge';
 
 const SCREEN_W = Dimensions.get('window').width;
 
@@ -30,17 +30,18 @@ function linearRegression(points: { x: number; y: number }[]): { slope: number; 
   const n = points.length;
   let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
   for (const p of points) {
-    sumX += p.x;
-    sumY += p.y;
-    sumXY += p.x * p.y;
-    sumX2 += p.x * p.x;
+    sumX += p.x; sumY += p.y;
+    sumXY += p.x * p.y; sumX2 += p.x * p.x;
   }
   const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
   const intercept = (sumY - slope * sumX) / n;
   return { slope, intercept };
 }
 
-export default function PriceChartModal({ visible, ticker, name, currentPrice, changePct, priceHistory, historyWeeks, showTrend, onClose }: Props) {
+export default function PriceChartModal({
+  visible, ticker, name, currentPrice, changePct,
+  priceHistory, historyWeeks, showTrend, onClose,
+}: Props) {
   const maxPoints = Math.min(historyWeeks, 200);
   const points = priceHistory.slice(-maxPoints);
   if (points.length < 2) return null;
@@ -57,7 +58,7 @@ export default function PriceChartModal({ visible, ticker, name, currentPrice, c
   const polylinePoints = points.map((v, i) => `${toX(i)},${toY(v)}`).join(' ');
 
   const isUp = changePct >= 0;
-  const lineColor = isUp ? colors.positive : colors.negative;
+  const lineColor = isUp ? colors.positive : colors.copper;
 
   const yTicks = 4;
   const gridLines = [];
@@ -65,9 +66,12 @@ export default function PriceChartModal({ visible, ticker, name, currentPrice, c
   for (let i = 0; i <= yTicks; i++) {
     const val = min + (range * i) / yTicks;
     const y = toY(val);
-    gridLines.push(<Line key={`gl-${i}`} x1={PAD_L} y1={y} x2={CHART_W - PAD_R} y2={y} stroke={colors.border} strokeWidth={0.3} />);
+    gridLines.push(
+      <Line key={`gl-${i}`} x1={PAD_L} y1={y} x2={CHART_W - PAD_R} y2={y}
+        stroke={colors.brassEngraved} strokeWidth={0.3} />
+    );
     yLabels.push(
-      <SvgText key={`yl-${i}`} x={PAD_L - 6} y={y + 4} fontSize={9} fill={colors.textMuted} textAnchor="end">
+      <SvgText key={`yl-${i}`} x={PAD_L - 6} y={y + 4} fontSize={9} fill={colors.sepia} textAnchor="end">
         ${val.toFixed(1)}
       </SvgText>
     );
@@ -101,11 +105,13 @@ export default function PriceChartModal({ visible, ticker, name, currentPrice, c
               const trendY0 = reg.intercept;
               const trendY1 = reg.intercept + reg.slope * (points.length - 1);
               const trendLine = `${toX(0)},${toY(trendY0)} ${toX(points.length - 1)},${toY(trendY1)}`;
-              const trendColor = reg.slope >= 0 ? colors.positive : colors.negative;
+              const trendColor = reg.slope >= 0 ? colors.positive : colors.copper;
               return (
                 <>
-                  <Polyline points={trendLine} fill="none" stroke={trendColor} strokeWidth={2} strokeDasharray="6,3" />
-                  <SvgText x={CHART_W - PAD_R - 24} y={PAD_T + 12} fontSize={9} fill={trendColor} textAnchor="end">
+                  <Polyline points={trendLine} fill="none" stroke={trendColor}
+                    strokeWidth={2} strokeDasharray="6,3" />
+                  <SvgText x={CHART_W - PAD_R - 24} y={PAD_T + 12} fontSize={9}
+                    fill={trendColor} textAnchor="end">
                     {reg.slope >= 0 ? '↗' : '↘'} trend
                   </SvgText>
                 </>
@@ -133,16 +139,16 @@ export default function PriceChartModal({ visible, ticker, name, currentPrice, c
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.8)',
+    backgroundColor: colors.glassBackdrop,
     justifyContent: 'center',
     alignItems: 'center',
     padding: spacing.lg,
   },
   modal: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.goldDark,
-    borderRadius: borderRadius.md,
+    backgroundColor: colors.cardBg,
+    borderWidth: 2,
+    borderColor: colors.brass,
+    borderRadius: borderRadius.lg,
     padding: spacing.lg,
     alignItems: 'center',
     width: '100%',
@@ -156,44 +162,42 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   ticker: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.display,
+    fontWeight: '600',
     fontSize: 18,
-    fontWeight: '700',
-    color: colors.gold,
+    color: colors.brass,
   },
   name: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.body,
     fontSize: 11,
-    color: colors.textMuted,
+    color: colors.sepia,
     marginTop: 1,
   },
   priceCol: {
     alignItems: 'flex-end',
   },
   price: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.mono,
     fontSize: 16,
-    fontWeight: '700',
-    color: colors.text,
+    color: colors.cream,
   },
   change: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 13,
+    fontFamily: fontFamilies.mono,
+    fontSize: 12,
     marginTop: 1,
   },
   notice: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 11,
-    color: colors.textMuted,
+    fontFamily: fontFamilies.body,
     fontStyle: 'italic',
+    fontSize: 11,
+    color: colors.sepia,
     marginTop: spacing.sm,
     textAlign: 'center',
   },
   info: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.label,
     fontSize: 10,
-    color: colors.textMuted,
-    fontStyle: 'italic',
+    color: colors.brassEngraved,
     marginTop: 6,
   },
   closeBtn: {
@@ -202,9 +206,10 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   closeText: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.body,
+    fontWeight: '500',
     fontSize: 13,
-    color: colors.textMuted,
+    color: colors.brassEngraved,
     letterSpacing: 2,
   },
 });

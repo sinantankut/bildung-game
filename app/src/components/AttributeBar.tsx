@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { colors, typography } from '../theme/gildedAge';
+import { colors, fontFamilies } from '../theme/gildedAge';
 
 interface Props {
   name: string;
@@ -29,17 +29,17 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   name: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.label,
+    fontWeight: '600',
     fontSize: 11,
-    fontWeight: '700',
-    color: colors.textMuted,
+    color: colors.brassEngraved,
     letterSpacing: 1,
     width: 70,
   },
   barBg: {
     flex: 1,
     height: 10,
-    backgroundColor: colors.background,
+    backgroundColor: colors.screenBg,
     borderRadius: 2,
     marginHorizontal: 8,
     overflow: 'hidden',
@@ -49,10 +49,10 @@ const styles = StyleSheet.create({
     borderRadius: 2,
   },
   value: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 13,
+    fontFamily: fontFamilies.mono,
     fontWeight: '700',
-    color: colors.text,
+    fontSize: 13,
+    color: colors.cream,
     width: 28,
     textAlign: 'right',
   },

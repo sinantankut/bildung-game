@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Modal, TextInput, StyleSheet } from 'react-native';
-import { colors, typography, spacing, borderRadius } from '../theme/gildedAge';
+import { colors, spacing, borderRadius, fontFamilies } from '../theme/gildedAge';
 import type { StockSnapshot, BondSnapshot } from '../types/simulation';
 
 interface Props {
@@ -36,7 +36,7 @@ export default function TradeModal({ visible, ticker, side, asset, cash, maxQuan
     <Modal visible={visible} transparent animationType="fade">
       <View style={styles.backdrop}>
         <View style={styles.modal}>
-          <Text style={styles.sideLabel}>{side === 'buy' ? 'BUY' : 'SELL'}</Text>
+          <Text style={styles.sideLabel}>{side === 'buy' ? 'BUY ORDER' : 'SELL ORDER'}</Text>
           <Text style={styles.ticker}>{ticker}</Text>
           <Text style={styles.name}>{name}</Text>
 
@@ -53,13 +53,13 @@ export default function TradeModal({ visible, ticker, side, asset, cash, maxQuan
               onChangeText={setQuantity}
               keyboardType="numeric"
               selectTextOnFocus
-              placeholderTextColor={colors.textMuted}
+              placeholderTextColor={colors.sepia}
             />
           </View>
 
           <View style={styles.totalRow}>
             <Text style={styles.totalLabel}>Total</Text>
-            <Text style={[styles.totalValue, !canAfford && { color: colors.negative }]}>
+            <Text style={[styles.totalValue, !canAfford && { color: colors.copper }]}>
               ${total.toLocaleString('en-US', { maximumFractionDigits: 0 })}
             </Text>
           </View>
@@ -81,7 +81,7 @@ export default function TradeModal({ visible, ticker, side, asset, cash, maxQuan
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.confirmBtn, {
-                backgroundColor: side === 'buy' ? colors.positive : colors.negative,
+                backgroundColor: side === 'buy' ? colors.positive : colors.copper,
                 opacity: (canAfford && canSell && qty > 0) ? 1 : 0.4,
               }]}
               onPress={handleConfirm}
@@ -101,41 +101,42 @@ export default function TradeModal({ visible, ticker, side, asset, cash, maxQuan
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.8)',
+    backgroundColor: colors.glassBackdrop,
     justifyContent: 'center',
     alignItems: 'center',
     padding: spacing.lg,
   },
   modal: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.goldDark,
-    borderRadius: borderRadius.md,
+    backgroundColor: colors.cardBg,
+    borderWidth: 2,
+    borderColor: colors.brass,
+    borderRadius: borderRadius.lg,
     padding: spacing.lg,
     width: '100%',
     maxWidth: 340,
   },
   sideLabel: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 12,
-    color: colors.textMuted,
-    letterSpacing: 4,
+    fontFamily: fontFamilies.label,
+    fontWeight: '600',
+    fontSize: 10,
+    color: colors.brassEngraved,
+    letterSpacing: 3,
     textAlign: 'center',
   },
   ticker: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 22,
+    fontFamily: fontFamilies.display,
     fontWeight: '700',
-    color: colors.gold,
+    fontSize: 22,
+    color: colors.brass,
     textAlign: 'center',
     marginTop: 2,
   },
   name: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 14,
-    color: colors.textMuted,
+    fontFamily: fontFamilies.body,
+    fontSize: 13,
+    color: colors.sepia,
     textAlign: 'center',
-    marginBottom: spacing.lg,
+    marginBottom: spacing.md,
   },
   priceRow: {
     flexDirection: 'row',
@@ -144,16 +145,16 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   label: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 13,
-    color: colors.textMuted,
+    fontFamily: fontFamilies.label,
+    fontWeight: '500',
+    fontSize: 11,
+    color: colors.brassEngraved,
     letterSpacing: 1,
   },
   priceValue: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 18,
-    fontWeight: '700',
-    color: colors.text,
+    fontFamily: fontFamilies.mono,
+    fontSize: 16,
+    color: colors.cream,
   },
   inputRow: {
     flexDirection: 'row',
@@ -162,13 +163,13 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   input: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.mono,
     fontSize: 20,
     fontWeight: '700',
-    color: colors.text,
-    backgroundColor: colors.background,
+    color: colors.cream,
+    backgroundColor: colors.screenBg,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.brassEngraved,
     borderRadius: borderRadius.sm,
     paddingHorizontal: spacing.md,
     paddingVertical: 8,
@@ -181,31 +182,31 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 8,
     borderTopWidth: 1,
-    borderTopColor: colors.border,
+    borderTopColor: colors.brassEngraved,
     marginTop: spacing.sm,
   },
   totalLabel: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.body,
+    fontWeight: '500',
     fontSize: 14,
-    color: colors.text,
-    letterSpacing: 1,
+    color: colors.cream,
   },
   totalValue: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.mono,
     fontSize: 20,
     fontWeight: '700',
-    color: colors.gold,
+    color: colors.brass,
   },
   cashLine: {
-    fontFamily: 'Georgia, serif',
+    fontFamily: fontFamilies.label,
     fontSize: 11,
-    color: colors.textMuted,
+    color: colors.sepia,
     marginTop: 2,
   },
   error: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 12,
-    color: colors.negative,
+    fontFamily: fontFamilies.label,
+    fontSize: 11,
+    color: colors.copper,
     marginTop: 6,
   },
   buttons: {
@@ -219,9 +220,10 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   cancelText: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 13,
-    color: colors.textMuted,
+    fontFamily: fontFamilies.body,
+    fontWeight: '500',
+    fontSize: 12,
+    color: colors.brassEngraved,
     letterSpacing: 2,
   },
   confirmBtn: {
@@ -232,10 +234,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   confirmText: {
-    fontFamily: 'Georgia, serif',
-    fontSize: 14,
-    fontWeight: '700',
-    color: colors.text,
+    fontFamily: fontFamilies.body,
+    fontWeight: '500',
+    fontSize: 13,
+    color: colors.cream,
     letterSpacing: 1,
   },
 });

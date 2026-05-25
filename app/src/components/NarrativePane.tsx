@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, Text, Image, View, StyleSheet } from 'react-native';
-import { colors, typography, spacing, borderRadius } from '../theme/gildedAge';
+import { colors, spacing, borderRadius, fontFamilies } from '../theme/gildedAge';
 import { getPortrait } from '../state/assetRegistry';
 
 interface Props {
@@ -28,17 +28,21 @@ export default function NarrativePane({ narrative, scene, characterPortrait }: P
 const styles = StyleSheet.create({
   container: {
     flex: 2,
-    backgroundColor: colors.background,
+    backgroundColor: colors.screenBg,
   },
   content: {
     padding: spacing.lg,
     paddingBottom: spacing.xl,
   },
   sceneHeader: {
-    ...typography.label,
+    fontFamily: fontFamilies.label,
+    fontWeight: '600',
+    fontSize: 11,
+    color: colors.brassEngraved,
+    letterSpacing: 2,
     marginBottom: spacing.md,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    borderBottomColor: colors.brassEngraved,
     paddingBottom: spacing.sm,
   },
   portraitWrapper: {
@@ -50,9 +54,12 @@ const styles = StyleSheet.create({
     height: 106,
     borderRadius: borderRadius.sm,
     borderWidth: 1,
-    borderColor: colors.goldDark,
+    borderColor: colors.brassEngraved,
   },
   body: {
-    ...typography.body,
+    fontFamily: fontFamilies.body,
+    fontSize: 16,
+    lineHeight: 26,
+    color: colors.cream,
   },
 });

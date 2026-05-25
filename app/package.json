@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@expo-google-fonts/courier-prime": "^0.4.1",
+    "@expo-google-fonts/inter": "^0.4.2",
+    "@expo-google-fonts/lora": "^0.4.2",
+    "@expo-google-fonts/playfair-display": "^0.4.2",
     "expo": "~56.0.3",
     "expo-status-bar": "~56.0.4",
     "react": "19.2.3",
